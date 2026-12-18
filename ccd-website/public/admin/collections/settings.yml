@@ -5,6 +5,7 @@ collections:
 
   # ============================================================== SETTINGS ====
   - name: settings
+    publish_mode: simple
     label: Settings
     icon: settings
     description: Contact details, social links, menus, and the buttons that lead to payments.

@@ -1,0 +1,26 @@
+# Quick start for new editors (5 minutes)
+
+**Goal:** change something on the website without a developer.
+
+## One-time setup (ask your site admin)
+1. Make a free GitHub account at github.com using your CCD email.
+2. Tell your site admin your GitHub username. They add you (Settings → Collaborators → **Write**).
+3. Go to **ccdgroup.org/admin** and click **Sign in with GitHub**.
+
+## Every time
+1. Open **/admin**.
+2. Pick what to change on the left: **Pages**, **News & events**, **People**, **Partners**, **Photos**, **Settings**.
+3. Click the item, edit the words or swap the photo.
+4. Click **Save**. This makes a **draft**. The public site does not change yet.
+5. Check the draft. Happy? Set status to **Ready**, then **Publish**. The site updates in about a minute.
+
+**Settings** (phone, email, address, menus, buttons) and **Translations** publish immediately on Save. Double-check before saving.
+
+## Rules of thumb
+- Photos under 500 KB. Always fill in the image description.
+- Write in English only. Translations catch up later.
+- Never change the Donate or The 4th Brew shop links without asking the site admin.
+- Made a mistake after publishing? Tell the site admin the time and page. Everything is recorded and can be undone.
+
+## Who to ask
+Site admin: ______________________  (fill in a CCD staff name, not a developer)

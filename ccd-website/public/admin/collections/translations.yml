@@ -13,6 +13,7 @@
 # new file in lib/i18n.server.ts, then add an entry here.
 collections:
   - name: translations
+    publish_mode: simple
     label: Translations
     icon: translate
     description: >-

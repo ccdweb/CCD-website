@@ -29,5 +29,8 @@ backend:
 media_folder: ccd-website/public/media
 public_folder: /media
 
-# Saving publishes. There is no separate "publish" step to forget.
-publish_mode: simple
+# Changes are saved as DRAFTS first. An editor saves a draft, previews it, then
+# presses Publish when happy -- nothing reaches the public site until then.
+# (Settings and Translations publish immediately; see their own files.)
+# Needs GitHub sign-in scope "repo" (already set in app/api/auth/route.ts).
+publish_mode: editorial_workflow
