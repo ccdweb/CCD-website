@@ -34,6 +34,19 @@
     "privacyPolicy": "",
     "instagramFeedEmbed": ""
   },
+  "forms": {
+    "recipients": {
+      "contact": "",
+      "estimate": "francis@ccdgroup.org",
+      "volunteer": "",
+      "newsletter": ""
+    },
+    "autoReply": {
+      "enabled": false,
+      "subject": "We got your message",
+      "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon."
+    }
+  },
   "events": {
     "hidePast": true,
     "keepDays": 3
@@ -48,18 +61,5 @@
   },
   "analytics": {
     "ga4": ""
-  },
-  "forms": {
-    "autoReply": {
-      "enabled": false,
-      "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon.",
-      "subject": "We got your message"
-    },
-    "recipients": {
-      "contact": "",
-      "estimate": "",
-      "newsletter": "",
-      "volunteer": ""
-    }
   }
 }
