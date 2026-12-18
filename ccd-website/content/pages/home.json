@@ -2,14 +2,19 @@
   "key": "home",
   "slug": "",
   "active": "home",
+  "brand": "",
   "seo": {
     "title": "Cooperative Community Development",
     "description": "CCD is building community-owned infrastructure in Irvington, Baltimore."
   },
   "hero": {
+    "eyebrow": "",
     "title": "Building the block.",
-    "accent": "Brick by brick.",
+    "accent": "Brick by brick, together.",
     "body": "A member-owned cooperative turning vacant spaces into markets, gardens, services, and neighborhood wealth in Baltimore's 21229.",
+    "image": "",
+    "alt": "",
+    "position": "",
     "cta": {
       "label": "Become a member",
       "href": "/membership"
@@ -21,6 +26,7 @@
       "eyebrow": "IRVINGTON, BALTIMORE",
       "title": "Community ownership, visible on the block.",
       "body": "CCD connects green space, food access, cooperative enterprise, and local services into one neighborhood-owned model.",
+      "theme": "",
       "stats": [
         {
           "value": "2020",
@@ -42,49 +48,65 @@
     },
     {
       "type": "cards",
+      "id": "",
+      "eyebrow": "",
       "title": "Programs built by neighbors, owned by members.",
+      "body": "",
+      "theme": "",
       "cards": [
         {
           "title": "Community Co-op Market",
           "body": "Seasonal markets and local food access on Frederick Avenue.",
+          "meta": "",
           "image": "/media/market-vendors-table.jpg",
           "alt": "Vendors at a stocked co-op market table under the tents",
-          "href": "/coop-market"
+          "href": "/coop-market",
+          "bullets": []
         },
         {
           "title": "Center for Social Impact",
           "body": "A former storage building becoming a grocery, media center, and maker marketplace.",
+          "meta": "",
           "image": "/media/mural-marketplace-1.jpg",
           "alt": "3932 Frederick Avenue mural",
-          "href": "/center-for-social-impact"
+          "href": "/center-for-social-impact",
+          "bullets": []
         },
         {
           "title": "Clean & Green",
           "body": "Nine outdoor services that keep the neighborhood clean while funding CCD programs.",
+          "meta": "",
           "image": "/media/cleangreen-2.jpg",
           "alt": "Clean and Green crew member working",
-          "href": "/clean-and-green"
+          "href": "/clean-and-green",
+          "bullets": []
         },
         {
           "title": "Tool Bank",
           "body": "Resident members get free access to shared tools for home and block projects.",
+          "meta": "",
           "image": "/media/toolbank-wheelbarrow.jpg",
           "alt": "Young gardener with wheelbarrow and trowel at the community beds",
-          "href": "/tool-bank"
+          "href": "/tool-bank",
+          "bullets": []
         },
         {
           "title": "Workforce Development",
           "body": "Training and paid pathways connected to real neighborhood work.",
+          "meta": "",
           "image": "/media/farm-team-beds.jpg",
           "alt": "Youth crew tending raised garden beds at the community farm",
-          "href": "/programs#workforce"
+          "href": "/programs#workforce",
+          "bullets": []
         },
         {
           "title": "Projects in the 21229",
           "body": "Gardens, murals, walking tours, and reclaimed spaces across Irvington.",
+          "meta": "",
           "image": "/media/drone-3.jpg",
           "alt": "Aerial view of community garden path",
-          "href": "/projects"
+          "href": "/projects",
+          "bullets": []
         }
       ]
     },
@@ -94,21 +116,29 @@
     },
     {
       "type": "split",
-      "theme": "dark",
+      "id": "",
+      "eyebrow": "",
       "title": "What was once abandoned can become a beacon.",
       "body": "In 2023, CCD acquired the former Jarbo Brothers Storage facility at 3932-3934 Frederick Avenue. With partners and members, it is becoming one of Baltimore's most ambitious cooperative infrastructure projects: a co-op grocery, media center, maker stalls, and training space.",
+      "bullets": [],
       "image": "/media/mural-marketplace-1.jpg",
       "alt": "The Center for Social Impact mural",
+      "reverse": false,
+      "theme": "dark",
       "ctaText": "Support the brick campaign",
       "ctaHref": "/brick-campaign"
     },
     {
       "type": "projectMap",
-      "title": "Our work in the 21229."
+      "id": "",
+      "title": "Our work in the 21229.",
+      "body": ""
     },
     {
       "type": "gallery",
       "title": "Four corners of one neighborhood.",
+      "theme": "",
+      "credit": "",
       "images": [
         {
           "src": "/media/drone-garden-1.jpg",
@@ -130,39 +160,50 @@
     },
     {
       "type": "testimonials",
-      "title": "Good work changes the block."
+      "id": "",
+      "title": "Good work changes the block.",
+      "body": ""
     },
     {
       "type": "partnerWall",
-      "title": "Built with our partners."
+      "id": "",
+      "title": "Built with our partners.",
+      "body": ""
     },
     {
       "type": "cards",
+      "id": "",
+      "eyebrow": "",
       "title": "What's happening at CCD",
+      "body": "",
+      "theme": "",
       "cards": [
         {
-          "meta": "JUN 2026",
           "title": "Summer Shoe Drive",
           "body": "Gently-worn shoes fund the Center for Social Impact and stay out of landfills.",
+          "meta": "JUN 2026",
           "image": "/media/shoedrive-shoes.png",
           "alt": "Sneaker made of many donated shoes",
-          "href": "/news"
+          "href": "/news",
+          "bullets": []
         },
         {
-          "meta": "MAY 2026",
           "title": "Memorial Garden community day",
           "body": "Neighbors gathered for planting, remembrance, and food.",
+          "meta": "MAY 2026",
           "image": "/media/drone-garden-1.jpg",
           "alt": "Aerial of the Memorial Garden community ceremony",
-          "href": "/news"
+          "href": "/news",
+          "bullets": []
         },
         {
-          "meta": "NOV 2024",
           "title": "Cooperative Way celebration",
           "body": "A new street sign marks the block's cooperative future.",
+          "meta": "NOV 2024",
           "image": "/media/event-coopway-1.jpg",
           "alt": "Cooperative Way street celebration",
-          "href": "/news"
+          "href": "/news",
+          "bullets": []
         }
       ]
     }
