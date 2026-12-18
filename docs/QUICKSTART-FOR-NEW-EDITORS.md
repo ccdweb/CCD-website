@@ -34,3 +34,9 @@ Site admin: ______________________  (fill in a CCD staff name, not a developer)
 ## What "Save" does (every section, including Settings)
 
 **Save** only makes a **draft**. The live site does not change. A box may ask "Send for Review?" - click **Later** (or Send for Review if a colleague should check it). To put a draft on the live site, open the **Workflow** tab (the third icon at the top left), find your draft and publish it. The site updates about a minute later. To throw a draft away, use the undo arrow on its card.
+
+## See it before it goes live
+
+- **Pages:** the right-hand side of the editor shows the real page, with the real header, photos and footer, and it changes as you type. Nothing is public until you publish.
+- **Share a saved draft:** a draft is a branch named like `cms/pages/about`. Anyone can look at it, without signing in, at `https://ccdgroup.vercel.app/preview?slug=about&branch=cms/pages/about` (swap in the page name). Send that link to whoever needs to approve it.
+- News, events, people and settings show a plain preview. Their changes show on the real pages once published.
