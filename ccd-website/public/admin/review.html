@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review changes - CCD website</title>
+<style>
+  :root { --ink:#1a2b33; --mute:#5b6b72; --line:#dfe5e8; --green:#198052; --gold:#f5b700; --bg:#f4f6f7; --red:#b3261e; }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap }
+  header h1 { font:400 24px Georgia,serif; margin:0; flex:1 }
+  header a { color:var(--ink) }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 80px }
+  .lead { color:var(--mute); margin:0 0 20px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; margin:0 0 20px; overflow:hidden }
+  .card-head { padding:16px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line) }
+  .card-head h2 { margin:0; font-size:19px; flex:1; min-width:200px }
+  .who { color:var(--mute); font-size:14px }
+  .body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  @media (max-width:800px){ .body{grid-template-columns:1fr} }
+  .changes { padding:16px 20px; border-right:1px solid var(--line) }
+  .changes h3, .pv h3 { margin:0 0 10px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute) }
+  .chg { margin:0 0 14px; font-size:15px }
+  .chg b { display:block; font-size:14px; margin-bottom:3px }
+  .old, .new { padding:6px 10px; border-radius:6px; white-space:pre-wrap; word-break:break-word }
+  .old { background:#fde8e6; color:#7a1812; text-decoration:line-through; margin-bottom:4px }
+  .new { background:#e3f4ea; color:#0e5233 }
+  .tag { font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; background:#e3f4ea; color:#0e5233; margin-right:6px }
+  .tag.rm { background:#fde8e6; color:#7a1812 }
+  .pv { padding:16px 20px }
+  .pv iframe { width:100%; height:520px; border:1px solid var(--line); border-radius:8px; background:#fff }
+  .pv .none { color:var(--mute); font-size:15px }
+  .actions { padding:14px 20px; display:flex; gap:12px; flex-wrap:wrap; border-top:1px solid var(--line); background:#fafbfb; align-items:center }
+  button, .btn { font:inherit; font-weight:700; border:0; border-radius:8px; padding:11px 20px; cursor:pointer; text-decoration:none }
+  .publish { background:var(--green); color:#fff }
+  .discard { background:#fff; color:var(--red); border:1px solid var(--red) }
+  .edit { background:var(--gold); color:#1a1a1a }
+  button:disabled { opacity:.5; cursor:wait }
+  .msg { padding:14px 18px; border-radius:10px; background:#fff; border:1px solid var(--line) }
+  .ok { background:#e3f4ea; border-color:#9fd3b6 }
+  .err { background:#fde8e6; border-color:#f0aaa4 }
+  .grow { flex:1 }
+</style>
+</head>
+<body>
+<header>
+  <h1>Review changes</h1>
+  <a href="/admin/">Back to the editor</a>
+  <a href="/" target="_blank" rel="noopener">View the live website</a>
+</header>
+<main>
+  <p class="lead">Drafts waiting for a decision. Each card shows exactly what changed (old in red, new in green) and a preview. <b>Approve and publish</b> puts it on the live website within about a minute.</p>
+  <div id="out"><div class="msg">Loading drafts...</div></div>
+</main>
+<script>
+const REPO = "ccdweb/CCD-website";
+const API = "https://api.github.com/repos/" + REPO;
+const out = document.getElementById("out");
+let token = "";
+try { token = JSON.parse(localStorage.getItem("sveltia-cms.user") || "{}").token || ""; } catch {}
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const gh = (path, opts = {}) =>
+  fetch(path.startsWith("http") ? path : API + path, {
+    ...opts,
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", ...(opts.headers || {}) },
+  });
+
+// ---- friendly names -------------------------------------------------------
+const FIELD = { title:"Headline", eyebrow:"Small label", body:"Text", name:"Name", role:"Role", desc:"Description",
+  description:"Description", alt:"Image description", image:"Image", src:"Image", thumb:"Photo", href:"Link",
+  label:"Button text", date:"Date", day:"Weekday", time:"Time", location:"Place", cost:"Cost", tag:"Label",
+  blurb:"Summary", excerpt:"Summary", meta:"Small label", phone:"Phone number", email:"Email", isoDate:"Calendar date",
+  text:"Shown on the site as", seo:"Google & browser tab", hero:"Top of the page", sections:"Page blocks", items:"List",
+  amounts:"Donation amounts", hidePast:"Hide past events", keepDays:"Extra days to keep", recipients:"Who gets each form" };
+const pretty = (k) => FIELD[k] || String(k).replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+function fileTitle(path) {
+  let m;
+  if ((m = path.match(/content\/pages\/(.+)\.json$/))) return { kind: "page", slug: m[1], title: "Page: " + m[1].replace(/-/g, " ") };
+  if (/collections\/news\.json$/.test(path)) return { title: "News articles" };
+  if (/collections\/events\.json$/.test(path)) return { title: "Events" };
+  if (/content\/settings\.json$/.test(path)) return { title: "Settings (contact, links, forms)" };
+  if (/content\/navigation\.json$/.test(path)) return { title: "Menus" };
+  if (/content\/wording\.json$/.test(path)) return { title: "Wording (headings & buttons)" };
+  if (/translations\/(.+)\.json$/.test(path)) return { title: "Translation: " + path.match(/translations\/(.+)\.json$/)[1] };
+  if (/collections\/(.+)\.json$/.test(path)) return { title: pretty(path.match(/collections\/(.+)\.json$/)[1]) };
+  return { title: path.split("/").pop() };
+}
+
+// ---- diff ------------------------------------------------------------------
+const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+const nameOf = (v) => (isObj(v) ? v.title || v.name || v.label || v.text || v.original || v.id || "" : "");
+function show(v) { return typeof v === "string" ? v : JSON.stringify(v); }
+function diff(a, b, path, out) {
+  if (JSON.stringify(a) === JSON.stringify(b)) return;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const n = Math.max(a.length, b.length);
+    for (let i = 0; i < n; i++) {
+      const lab = path.concat("#" + (i + 1) + (nameOf(b[i] ?? a[i]) ? " (" + String(nameOf(b[i] ?? a[i])).slice(0, 40) + ")" : ""));
+      if (i >= a.length) out.push({ path: lab, added: b[i] });
+      else if (i >= b.length) out.push({ path: lab, removed: a[i] });
+      else diff(a[i], b[i], lab, out);
+    }
+  } else if (isObj(a) && isObj(b)) {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diff(a[k], b[k], path.concat(pretty(k)), out);
+  } else out.push({ path, from: a, to: b });
+}
+function renderChange(c) {
+  const where = esc(c.path.join(" \u203a "));
+  if ("added" in c) return `<div class="chg"><b><span class="tag">ADDED</span>${where}</b><div class="new">${esc(show(isObj(c.added) ? nameOf(c.added) || "new item" : c.added))}</div></div>`;
+  if ("removed" in c) return `<div class="chg"><b><span class="tag rm">REMOVED</span>${where}</b><div class="old">${esc(show(isObj(c.removed) ? nameOf(c.removed) || "item" : c.removed))}</div></div>`;
+  const had = c.from === undefined || c.from === "";
+  return `<div class="chg"><b>${where}</b>${had ? "" : `<div class="old">${esc(show(c.from))}</div>`}<div class="new">${esc(c.to === undefined ? "(cleared)" : show(c.to))}</div></div>`;
+}
+
+// ---- data ------------------------------------------------------------------
+async function raw(path, ref) {
+  const r = await gh(`/contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(ref)}`, { headers: { Accept: "application/vnd.github.raw" } });
+  return r.ok ? JSON.parse(await r.text()) : null;
+}
+
+async function card(pr) {
+  const files = (await (await gh(`/pulls/${pr.number}/files?per_page=100`)).json()).filter((f) => /\.json$/.test(f.filename));
+  let changes = "", preview = "";
+  for (const f of files) {
+    const info = fileTitle(f.filename);
+    const [a, b] = await Promise.all([raw(f.filename, pr.base.sha), raw(f.filename, pr.head.sha)]);
+    const list = []; diff(a, b, [], list);
+    changes += `<h3>${esc(info.title)}</h3>` + (list.length ? list.map(renderChange).join("") : `<p class="who">No visible difference.</p>`);
+    if (info.kind === "page" && !preview)
+      preview = `<iframe title="Preview" src="/preview?slug=${encodeURIComponent(info.slug)}&branch=${encodeURIComponent(pr.head.ref)}"></iframe>`;
+  }
+  const el = document.createElement("section");
+  el.className = "card";
+  el.innerHTML = `
+    <div class="card-head"><h2>${esc(pr.title.replace(/^Update /, "Change to "))}</h2>
+      <span class="who">by ${esc(pr.user.login)} \u00b7 ${new Date(pr.updated_at).toLocaleString()}</span></div>
+    <div class="body">
+      <div class="changes"><h3 style="color:var(--ink)">What changed</h3>${changes || "<p class='who'>No content changes.</p>"}</div>
+      <div class="pv"><h3>How it will look</h3>${preview || `<p class="none">A picture is not available for this kind of change. The words on the left are exactly what will go live.</p>`}</div>
+    </div>
+    <div class="actions">
+      <button class="publish">Approve and publish</button>
+      <a class="btn edit" href="/admin/#/workflow">Keep editing</a>
+      <span class="grow"></span>
+      <button class="discard">Discard this draft</button>
+    </div>`;
+  const pub = el.querySelector(".publish"), dis = el.querySelector(".discard");
+  const done = (cls, text) => { el.innerHTML = `<div class="msg ${cls}">${text}</div>`; };
+  pub.onclick = async () => {
+    if (!confirm("Publish this change to the live website?")) return;
+    pub.disabled = dis.disabled = true; pub.textContent = "Publishing...";
+    const r = await gh(`/pulls/${pr.number}/merge`, { method: "PUT", body: JSON.stringify({ merge_method: "squash" }) });
+    if (!r.ok) { pub.disabled = dis.disabled = false; pub.textContent = "Approve and publish"; return alert("Could not publish: " + ((await r.json()).message || r.status)); }
+    await gh(`/git/refs/heads/${pr.head.ref}`, { method: "DELETE" });
+    done("ok", "Published. It will be on the live website in about a minute.");
+  };
+  dis.onclick = async () => {
+    if (!confirm("Throw this draft away? It cannot be brought back.")) return;
+    pub.disabled = dis.disabled = true;
+    await gh(`/pulls/${pr.number}`, { method: "PATCH", body: JSON.stringify({ state: "closed" }) });
+    await gh(`/git/refs/heads/${pr.head.ref}`, { method: "DELETE" });
+    done("", "Draft discarded.");
+  };
+  return el;
+}
+
+(async () => {
+  if (!token) { out.innerHTML = `<div class="msg err">Please <a href="/admin/">sign in to the editor</a> first, then come back to this page.</div>`; return; }
+  const r = await gh("/pulls?state=open&per_page=50");
+  if (!r.ok) { out.innerHTML = `<div class="msg err">Could not load drafts (${r.status}). <a href="/admin/">Sign in again</a>.</div>`; return; }
+  const prs = (await r.json()).filter((p) => p.head.ref.startsWith("cms/"));
+  if (!prs.length) { out.innerHTML = `<div class="msg">No drafts are waiting. Make a change in <a href="/admin/">the editor</a> and press Save.</div>`; return; }
+  out.innerHTML = "";
+  for (const pr of prs) out.append(await card(pr));
+})();
+</script>
+</body>
+</html>

@@ -112,6 +112,9 @@ export function SiteFooter() {
         <a href={`/admin/#/collections/pages/entries/${slug}`} rel="nofollow" style={{ opacity: 0.6, fontSize: "0.8em" }}>
           Staff: edit this page
         </a>
+        <a href="/review" rel="nofollow" style={{ opacity: 0.6, fontSize: "0.8em" }}>
+          Staff: review drafts
+        </a>
         <span className="footer-member">
           <img
             className="footer-mano"

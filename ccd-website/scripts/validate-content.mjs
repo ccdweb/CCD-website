@@ -9,7 +9,7 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 const errors = [];
 const warnings = [];
-const RESERVED = new Set(["en", "es", "fr", "ht", "am", "ar", "zh", "ko", "vi", "api", "admin", "media", "preview", "_next"]);
+const RESERVED = new Set(["en", "es", "fr", "ht", "am", "ar", "zh", "ko", "vi", "api", "admin", "media", "preview", "review", "_next"]);
 
 function files(dir) {
   const d = join(ROOT, dir);

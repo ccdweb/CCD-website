@@ -40,3 +40,12 @@ Site admin: ______________________  (fill in a CCD staff name, not a developer)
 - **Pages:** the right-hand side of the editor shows the real page, with the real header, photos and footer, and it changes as you type. Nothing is public until you publish.
 - **Share a saved draft:** a draft is a branch named like `cms/pages/about`. Anyone can look at it, without signing in, at `https://ccdgroup.vercel.app/preview?slug=about&branch=cms/pages/about` (swap in the page name). Send that link to whoever needs to approve it.
 - News, events, people and settings show a plain preview. Their changes show on the real pages once published.
+
+## Review and publish drafts (for the person who approves)
+
+Go to **ccdgroup.vercel.app/review** (also linked as "Staff: review drafts" at the bottom of every page). Sign in to the editor first if it asks.
+
+Every waiting draft is a card showing:
+- **What changed:** old text in red, new text in green, with plain names like "Top of the page > Headline".
+- **How it will look:** the real page with the change applied (for pages).
+- **Approve and publish** puts it on the live website in about a minute. **Discard this draft** throws it away. **Keep editing** goes back to the editor.

@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
         // The CMS is a static file at public/admin/index.html. Without this, /admin
         // 404s and only /admin/index.html works — editors will type /admin.
         { source: "/admin", destination: "/admin/index.html" },
+        { source: "/review", destination: "/admin/review.html" },
 
         // English URLs of two or more segments — /projects/oasis-240 — cannot be
         // left to the fallback below. A one-segment URL like /about fails to match
