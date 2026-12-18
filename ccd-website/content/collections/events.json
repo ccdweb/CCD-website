@@ -2,16 +2,17 @@
   "items": [
     {
       "id": "ev1",
-      "date": "Jul 18",
-      "day": "SATURDAY",
       "title": "Community Co-op Market",
-      "thumb": "/media/market-vendors-table.jpg",
-      "tag": "FREE - ALL AGES",
-      "tagColor": "#198052",
-      "blurb": "Local produce, neighborhood makers, and live music on the block.",
+      "isoDate": "2026-12-26",
+      "date": "",
+      "day": "SATURDAY",
       "time": "9:00 AM - 2:00 PM",
       "location": "4004 Frederick Ave, Baltimore, MD 21229",
       "cost": "Free to attend - no ticket needed",
+      "tag": "FREE - ALL AGES",
+      "tagColor": "#198052",
+      "thumb": "/media/market-vendors-table.jpg",
+      "blurb": "Local produce, neighborhood makers, and live music on the block.",
       "body": "Local produce, neighborhood makers, and live music on the block. CCD's table will have Tool Bank sign-ups and membership info on site.",
       "instructions": [
         "Just show up - no registration needed to shop or browse.",
@@ -19,26 +20,27 @@
         "Vendors: register ahead through the vendor registration form (link on the Co-op Market page).",
         "Street parking on Frederick Ave; the market area is stroller and wheelchair accessible."
       ],
-      "contactEmail": "{{contact.facilitiesEmail}}",
-      "contactLabel": "Questions? Email Marquita",
       "photos": [
         "/media/event-coopway-1.jpg",
         "/media/event-coopway-2.jpg",
         "/media/event-coopway-3.jpg"
-      ]
+      ],
+      "contactEmail": "{{contact.facilitiesEmail}}",
+      "contactLabel": "Questions? Email Marquita"
     },
     {
       "id": "ev2",
+      "title": "Irvington Walking Tour - 5-Minute Histories",
+      "isoDate": "",
       "date": "Aug 1",
       "day": "SATURDAY",
-      "title": "Irvington Walking Tour - 5-Minute Histories",
-      "thumb": "/media/community-oasis.jpg",
-      "tag": "FREE",
-      "tagColor": "#198052",
-      "blurb": "A guided walk through murals, gardens, and local landmarks.",
       "time": "10:00 AM",
       "location": "Meet at Oasis @ 240, 240 S Monastery Ave",
       "cost": "Free - donations welcome",
+      "tag": "FREE",
+      "tagColor": "#198052",
+      "thumb": "/media/community-oasis.jpg",
+      "blurb": "A guided walk through murals, gardens, and local landmarks.",
       "body": "An hour-long guided walk through murals, gardens, and local landmarks with the stories behind them, led by neighbors who lived it.",
       "instructions": [
         "Meet at the Oasis @ 240 garden ten minutes before start.",
@@ -46,27 +48,28 @@
         "Water and sunscreen recommended in summer.",
         "Groups of 6+ should email ahead so we can add a guide."
       ],
-      "contactEmail": "{{contact.email}}",
-      "contactLabel": "Questions? Email CCD",
       "photos": [
         "/media/community-citychill.jpg",
         "/media/community-together-2.jpg",
         "/media/community-smile.jpg",
         "/media/community-barbershop.jpg"
-      ]
+      ],
+      "contactEmail": "{{contact.email}}",
+      "contactLabel": "Questions? Email CCD"
     },
     {
       "id": "ev3",
+      "title": "Shoe Drive - final collection week",
+      "isoDate": "",
       "date": "Jul 24",
       "day": "FRIDAY",
-      "title": "Shoe Drive - final collection week",
-      "thumb": "/media/shoedrive-shoes.png",
-      "tag": "DROP-OFF",
-      "tagColor": "#0676A5",
-      "blurb": "The summer drive wraps July 24 - last chance to donate gently-worn shoes.",
       "time": "Tuesdays 12:00-3:00 PM (CCD) and 4:30-8:00 PM (Catonsville), through July 24",
       "location": "4003 Frederick Ave, Baltimore 21229 · Catonsville Cooperative Market, 1905 Edmondson Ave, 21228",
       "cost": "Free - every donated pair funds CCD programs",
+      "tag": "DROP-OFF",
+      "tagColor": "#0676A5",
+      "thumb": "/media/shoedrive-shoes.png",
+      "blurb": "The summer drive wraps July 24 - last chance to donate gently-worn shoes.",
       "body": "Every pair funds CCD's Center for Social Impact and keeps usable shoes out of landfills. Gently worn, used, and new shoes all help.",
       "instructions": [
         "Shoes should be wearable: pairs bound together (laces tied or rubber-banded), no single shoes.",
@@ -74,12 +77,12 @@
         "Drop into the marked collection boxes at either location during the hours above.",
         "Want a collection box at your business or church? Email us and we'll set one up."
       ],
-      "contactEmail": "{{contact.email}}",
-      "contactLabel": "Host a box or ask a question",
       "photos": [
         "/media/shoedrive-boxes.jpg",
         "/media/shoedrive-flyer.png"
-      ]
+      ],
+      "contactEmail": "{{contact.email}}",
+      "contactLabel": "Host a box or ask a question"
     }
   ]
 }
