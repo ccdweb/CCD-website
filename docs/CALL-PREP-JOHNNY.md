@@ -5,6 +5,7 @@
 - Code is at github.com/ccdweb/CCD-website (CCD org, good).
 - Editing tool at /admin: pages, news, events, people, partners, photos, menus, settings, 9 languages.
 - This branch adds **drafts**: Save makes a draft, Publish makes it live. Also pins the editor version so a vendor update cannot break it overnight.
+- New: **Wording** section in /admin edits every built-in heading, button and caption (156 phrases), not just page blocks. Pre-build check stops bad edits (duplicate/invalid page addresses, missing Home) with a plain-English message, and a GitHub check runs on every save.
 - Not done, needs CCD accounts: forms email, domain move, extra editor logins.
 
 ## Likely questions
