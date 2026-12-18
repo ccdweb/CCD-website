@@ -20,3 +20,4 @@ Everything here is already running. Nobody has to remember to do anything.
 ## Testing
 
 `npm run test:automations` starts the real built site against pretend email and webhook services, then checks that: every recipient gets an email, one bad address does not block the rest, replies go to the sender, the webhook receives the submission, bots are ignored and unknown forms are rejected. It runs automatically in `npm run check`.
+
