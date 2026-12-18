@@ -30,6 +30,7 @@ type Settings = {
   events?: { hidePast?: boolean; keepDays?: number };
   forms?: {
     recipients?: Record<string, string>;
+    teamEmails?: string;
     autoReply?: { enabled?: boolean; subject?: string; message?: string };
   };
 };
@@ -50,6 +51,9 @@ export function formRecipients(type: string): string[] {
   const own = parseEmails(data.forms?.recipients?.[type]);
   return own.length ? own : parseEmails(process.env.FORM_EMAIL_TO || data.contact.email);
 }
+
+/** Staff list used by "Send an update" (/send). */
+export const teamEmails = parseEmails(data.forms?.teamEmails);
 
 export const autoReply = {
   enabled: data.forms?.autoReply?.enabled ?? false,

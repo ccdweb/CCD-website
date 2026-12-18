@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Send an update - CCD website</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1a2b33;background:#f4f6f7}
+  header{background:#fff;border-bottom:1px solid #dfe5e8;padding:14px 24px;display:flex;gap:16px;align-items:center}
+  header h1{font:400 24px Georgia,serif;margin:0;flex:1} header a{color:#1a2b33}
+  main{max-width:680px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;border:1px solid #dfe5e8;border-radius:12px;padding:24px}
+  label{display:block;font-weight:700;margin:18px 0 6px} label:first-child{margin-top:0}
+  input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9d2d6;border-radius:8px;box-sizing:border-box}
+  textarea{min-height:200px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #dfe5e8;border-radius:8px;margin:6px 0;font-weight:400;cursor:pointer}
+  .opt b{display:block} .opt small{color:#5b6b72}
+  button{margin-top:20px;font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 24px;background:#198052;color:#fff;cursor:pointer}
+  button:disabled{opacity:.5} .msg{margin-top:16px;padding:12px 16px;border-radius:8px}
+  .ok{background:#e3f4ea} .err{background:#fde8e6} .hint{color:#5b6b72;font-size:14px}
+</style></head><body>
+<header><h1>Send an update</h1><a href="/admin/">Back to the editor</a></header>
+<main><div class="card">
+  <p class="hint">Write one message and send it to the team or to newsletter subscribers. Everyone gets their own copy, so nobody sees anyone else's address. Send yourself a test first.</p>
+  <label for="s">Subject</label><input id="s" type="text" maxlength="200">
+  <label for="m">Message</label><textarea id="m"></textarea>
+  <label>Send to</label>
+  <label class="opt"><input type="radio" name="a" value="test" checked><span><b>Just a test</b><small>Sends one copy to the address below.</small></span></label>
+  <input id="t" type="email" placeholder="your email for the test">
+  <label class="opt"><input type="radio" name="a" value="team"><span><b>The team</b><small>The list in Settings &gt; Forms and email.</small></span></label>
+  <label class="opt"><input type="radio" name="a" value="subscribers"><span><b>Newsletter subscribers</b><small>People who signed up on the website.</small></span></label>
+  <button id="go">Send</button>
+  <div id="out"></div>
+</div></main>
+<script>
+let token=""; try{token=JSON.parse(localStorage.getItem("sveltia-cms.user")||"{}").token||""}catch{}
+const out=document.getElementById("out"), go=document.getElementById("go");
+if(!token) out.innerHTML='<div class="msg err">Please <a href="/admin/">sign in to the editor</a> first, then come back.</div>';
+const WHY={not_allowed:"Your account is not allowed to send. Ask a site admin to give you edit access.",email_not_set_up:"Email is not set up yet (the Resend key is missing).",no_subscriber_list:"The subscriber list is not connected yet (Mailchimp or Resend audience).",nobody_to_send_to:"There is nobody on that list yet.",missing_text:"Please write a subject and a message.",list_failed:"Could not load the list. Try again.",bad_json:"Something went wrong. Try again."};
+go.onclick=async()=>{
+  const a=document.querySelector('input[name=a]:checked').value;
+  if(a!=="test"&&!confirm("Send this to "+(a==="team"?"the whole team":"all newsletter subscribers")+"? It cannot be taken back."))return;
+  go.disabled=true; out.innerHTML="";
+  const r=await fetch("/api/send-update",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({audience:a,subject:document.getElementById("s").value,message:document.getElementById("m").value,testTo:document.getElementById("t").value})});
+  const j=await r.json().catch(()=>({}));
+  out.innerHTML=r.ok&&j.ok?`<div class="msg ok">Sent to ${j.sent} ${j.sent===1?"person":"people"}.</div>`:`<div class="msg err">${WHY[j.error]||("Not sent"+(j.sent?` (only ${j.sent} of ${j.total} went out)`:""))+". If this keeps happening, tell a developer."}</div>`;
+  go.disabled=false;
+};
+</script></body></html>

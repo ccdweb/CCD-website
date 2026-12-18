@@ -87,6 +87,7 @@ collections:
             collapsed: true
             hint: Who receives each form, and the automatic thank-you email. Leave a box empty to use the main contact email.
             fields:
+              - { name: teamEmails, label: Team email list (for Send an update), widget: text, required: false, hint: 'Everyone on staff who should get team updates. Separate addresses with commas.' }
               - name: recipients
                 label: Who gets each form
                 widget: object

@@ -18,6 +18,7 @@
 
 import { NextResponse } from "next/server";
 import { autoReply, formRecipients } from "@/lib/siteConfig";
+import { addSubscriber, newsletterConnected } from "@/lib/newsletter";
 import { formatSubmissionEmail, type FormType } from "@/lib/formEmail";
 
 // Per-type field allowlist: only these keys are forwarded, everything else is
@@ -89,9 +90,10 @@ export async function POST(req: Request) {
   const canStore = Boolean(url && key);
   const canEmail = Boolean(resendKey && recipients.length);
   const canHook = Boolean(process.env.FORM_WEBHOOK_URL);
+  const canList = type === "newsletter" && newsletterConnected();
 
   // Nothing configured yet — acknowledge without claiming delivery.
-  if (!canStore && !canEmail && !canHook) {
+  if (!canStore && !canEmail && !canHook && !canList) {
     return NextResponse.json({ ok: true, stored: false });
   }
 
@@ -168,10 +170,14 @@ export async function POST(req: Request) {
     }
   }
 
+  // Newsletter signups join the real newsletter list (Mailchimp or Resend audience).
+  const joinList = type === "newsletter" && newsletterConnected() && Boolean(payload.email);
+
   // Both routes are tried; the enquiry survives either one failing.
   const attempts: Promise<boolean>[] = [];
   if (canEmail) attempts.push(email());
   if (webhook) attempts.push(hook());
+  if (joinList) attempts.push(addSubscriber(payload.email));
   if (canStore) attempts.push(store());
 
   const results = await Promise.allSettled(attempts);
