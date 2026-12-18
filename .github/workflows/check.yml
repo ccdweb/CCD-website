@@ -1,0 +1,22 @@
+# Runs on every edit (including ones saved from /admin) so a mistake is caught
+# in minutes with a plain-English message instead of silently breaking the site.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ccd-website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ccd-website/package-lock.json
+      - run: npm ci
+      - run: npm run check
