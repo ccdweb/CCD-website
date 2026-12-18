@@ -26,9 +26,14 @@ type Settings = {
   social: { facebook: string; instagram: string; linkedin: string; youtube: string };
   links: Record<string, string>;
   analytics: { ga4: string };
+  donation?: { amounts?: number[] };
 };
 
 const data = settings as Settings;
+
+/** Preset donation buttons. Falls back if the list is empty or malformed. */
+const validAmounts = (data.donation?.amounts ?? []).filter((n) => Number.isFinite(n) && n > 0).slice(0, 6);
+export const donationAmounts: number[] = validAmounts.length ? validAmounts : [25, 50, 100, 500];
 
 export const siteConfig = {
   ...data,

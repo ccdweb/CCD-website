@@ -22,7 +22,7 @@ import {
   siteConfig,
   type BrewVariant,
 } from "@/lib/siteData";
-import { actionLink } from "@/lib/siteConfig";
+import { actionLink, donationAmounts } from "@/lib/siteConfig";
 import {
   addLine,
   cartCount,
@@ -526,7 +526,7 @@ export function DonatePanel() {
         <p className="eyebrow">{t("DONATE")}</p>
         <h2>{t("{amount} toward the block.").replace("{amount}", chosen)}</h2>
         <div className="amounts">
-          {[25, 50, 100, 500].map((value) => (
+          {donationAmounts.map((value) => (
             <button
               key={value}
               type="button"

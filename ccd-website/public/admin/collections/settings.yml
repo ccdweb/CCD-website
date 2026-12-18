@@ -82,6 +82,16 @@ collections:
               - { name: membershipSignup, label: Membership sign-up, widget: string, required: false, hint: 'Empty until a payment platform is chosen.' }
               - { name: privacyPolicy, label: Privacy policy link, widget: string, required: false }
               - { name: instagramFeedEmbed, label: Instagram feed embed, widget: string, required: false }
+          - name: donation
+            label: Donation buttons
+            widget: object
+            collapsed: true
+            hint: The preset dollar amounts on the Donate page (up to 6).
+            fields:
+              - name: amounts
+                label: Preset amounts in dollars
+                widget: list
+                field: { name: amount, label: Dollars, widget: number, value_type: int, min: 1 }
           - name: analytics
             label: Analytics
             widget: object
