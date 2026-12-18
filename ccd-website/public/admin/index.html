@@ -69,25 +69,26 @@
       // Live preview: the right-hand pane shows the real page, as it will look
       // on the website, and updates while you type. Nothing is published.
       // Runs after the editor script above (module scripts run in order).
-      const frames = new Map();
-      const send = (id, data) => {
-        const f = document.getElementById(id);
-        if (f && f.contentWindow) f.contentWindow.postMessage({ type: "ccd-preview", page: data }, location.origin);
+      // The preview pane is its own iframe, so the page inside it announces
+      // itself to this top window and we answer it directly.
+      let latest = null;
+      const sources = new Set();
+      const push = (w) => {
+        try { w.postMessage({ type: "ccd-preview", page: latest }, location.origin); } catch { sources.delete(w); }
       };
       addEventListener("message", (e) => {
-        if (e.origin === location.origin && e.data?.type === "ccd-preview-ready") {
-          for (const [id, data] of frames) send(id, data);
+        if (e.origin === location.origin && e.data?.type === "ccd-preview-ready" && e.source) {
+          sources.add(e.source);
+          if (latest) push(e.source);
         }
       });
       const h = window.h || ((tag, props, ...kids) => window.React.createElement(tag, props, ...kids));
       const PagePreview = ({ entry }) => {
         const raw = entry.get ? entry.get("data") : entry.data;
         const data = raw && raw.toJS ? raw.toJS() : raw;
-        const id = "ccd-live-preview";
-        frames.set(id, data);
-        setTimeout(() => send(id, data), 50);
+        latest = data;
+        sources.forEach(push);
         return h("iframe", {
-          id,
           src: "/preview",
           title: "Page preview",
           style: { width: "100%", height: "100vh", border: "0", background: "#fff" },

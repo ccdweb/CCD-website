@@ -25,7 +25,7 @@ export function PreviewFrame() {
       }
     };
     window.addEventListener("message", onMessage);
-    window.parent?.postMessage({ type: "ccd-preview-ready" }, window.location.origin);
+    window.top?.postMessage({ type: "ccd-preview-ready" }, window.location.origin);
 
     // 2. A saved draft, straight from its branch: /preview?slug=about&branch=cms/pages/about
     const q = new URLSearchParams(window.location.search);
