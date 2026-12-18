@@ -82,6 +82,27 @@ collections:
               - { name: membershipSignup, label: Membership sign-up, widget: string, required: false, hint: 'Empty until a payment platform is chosen.' }
               - { name: privacyPolicy, label: Privacy policy link, widget: string, required: false }
               - { name: instagramFeedEmbed, label: Instagram feed embed, widget: string, required: false }
+          - name: forms
+            label: Forms and email
+            widget: object
+            collapsed: true
+            hint: Who receives each form, and the automatic thank-you email. Leave a box empty to use the main contact email.
+            fields:
+              - name: recipients
+                label: Who gets each form
+                widget: object
+                fields:
+                  - { name: contact, label: Contact form goes to, widget: string, required: false, hint: 'One or more email addresses, separated by commas.' }
+                  - { name: estimate, label: Clean & Green estimate requests go to, widget: string, required: false, hint: 'For example francis@ccdgroup.org' }
+                  - { name: volunteer, label: Volunteer sign-ups go to, widget: string, required: false }
+                  - { name: newsletter, label: New newsletter subscribers go to, widget: string, required: false }
+              - name: autoReply
+                label: Automatic thank-you email to the person who wrote in
+                widget: object
+                fields:
+                  - { name: enabled, label: Send a thank-you email, widget: boolean, default: false, hint: 'Applies to contact, estimate and volunteer forms. Needs the email service set up.' }
+                  - { name: subject, label: Subject line, widget: string, required: false }
+                  - { name: message, label: Message, widget: text, required: false }
           - name: events
             label: Events
             widget: object

@@ -17,7 +17,7 @@
 // (Settings -> Contact details), so staff can redirect enquiries themselves.
 
 import { NextResponse } from "next/server";
-import { siteConfig } from "@/lib/siteConfig";
+import { autoReply, formRecipients } from "@/lib/siteConfig";
 import { formatSubmissionEmail, type FormType } from "@/lib/formEmail";
 
 // Per-type field allowlist: only these keys are forwarded, everything else is
@@ -80,14 +80,14 @@ export async function POST(req: Request) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   const resendKey = process.env.RESEND_API_KEY;
-  const emailTo = process.env.FORM_EMAIL_TO || siteConfig.contact.email;
+  const recipients = formRecipients(type);
   // Resend only accepts a From on a domain you have verified. Until ccdgroup.org
   // is verified there, their shared onboarding sender works and can reach the
   // address the account was opened with — which is the CCD inbox anyway.
   const emailFrom = process.env.FORM_EMAIL_FROM || "CCD website <onboarding@resend.dev>";
 
   const canStore = Boolean(url && key);
-  const canEmail = Boolean(resendKey && emailTo);
+  const canEmail = Boolean(resendKey && recipients.length);
 
   // Nothing configured yet — acknowledge without claiming delivery.
   if (!canStore && !canEmail) {
@@ -116,17 +116,13 @@ export async function POST(req: Request) {
     return true;
   }
 
-  async function email(): Promise<boolean> {
-    const { subject, text, replyTo } = formatSubmissionEmail(type as FormType, payload);
+  async function send(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${resendKey}`,
-      },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` },
       body: JSON.stringify({
         from: emailFrom,
-        to: [emailTo],
+        to: [to],
         subject,
         text,
         // Staff hit reply and it goes to whoever wrote in. Omitted entirely
@@ -134,11 +130,20 @@ export async function POST(req: Request) {
         ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
-    if (!res.ok) {
-      console.error("submit email_failed", type, res.status, await res.text());
-      return false;
+    if (!res.ok) console.error("submit email_failed", type, to, res.status, await res.text());
+    return res.ok;
+  }
+
+  // One email per recipient, so one bad address cannot block the others.
+  // Delivered if ANY recipient got it.
+  async function email(): Promise<boolean> {
+    const { subject, text, replyTo } = formatSubmissionEmail(type as FormType, payload);
+    const sent = await Promise.all(recipients.map((to) => send(to, subject, text, replyTo)));
+    // Optional thank-you to the sender. Never affects the result.
+    if (autoReply.enabled && type !== "newsletter" && replyTo) {
+      await send(replyTo, autoReply.subject, autoReply.message).catch(() => false);
     }
-    return true;
+    return sent.some(Boolean);
   }
 
   // Both routes are tried; the enquiry survives either one failing.

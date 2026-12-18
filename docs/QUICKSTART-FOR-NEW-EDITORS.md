@@ -29,3 +29,4 @@ Site admin: ______________________  (fill in a CCD staff name, not a developer)
 
 - **Edit this page:** scroll to the bottom of any page on the website and click "Staff: edit this page". It opens that page in the editor.
 - **Events hide themselves:** when you add an event, pick its **Calendar date**. The date and weekday fill in on their own, and the event disappears the day after. To keep past events visible, or keep them a few extra days, go to Settings > Events.
+- **Who gets the form emails:** Settings > Forms and email. Put one or more addresses (comma separated) for each form, or leave empty for the main contact email. You can also turn on an automatic thank-you email there. Emails only send once a developer has added the email service key (see HANDOFF.md).

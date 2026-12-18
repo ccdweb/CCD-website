@@ -28,6 +28,10 @@ type Settings = {
   analytics: { ga4: string };
   donation?: { amounts?: number[] };
   events?: { hidePast?: boolean; keepDays?: number };
+  forms?: {
+    recipients?: Record<string, string>;
+    autoReply?: { enabled?: boolean; subject?: string; message?: string };
+  };
 };
 
 const data = settings as Settings;
@@ -35,6 +39,25 @@ const data = settings as Settings;
 /** Preset donation buttons. Falls back if the list is empty or malformed. */
 const validAmounts = (data.donation?.amounts ?? []).filter((n) => Number.isFinite(n) && n > 0).slice(0, 6);
 export const donationAmounts: number[] = validAmounts.length ? validAmounts : [25, 50, 100, 500];
+
+const EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+/** Split "a@x.org, b@y.org" into valid addresses. Bad entries are dropped. */
+export const parseEmails = (s?: string): string[] =>
+  (s ?? "").split(/[,;\s]+/).filter((e) => EMAIL.test(e));
+
+/** Who gets each form. Empty or invalid list -> the main contact email. */
+export function formRecipients(type: string): string[] {
+  const own = parseEmails(data.forms?.recipients?.[type]);
+  return own.length ? own : parseEmails(process.env.FORM_EMAIL_TO || data.contact.email);
+}
+
+export const autoReply = {
+  enabled: data.forms?.autoReply?.enabled ?? false,
+  subject: data.forms?.autoReply?.subject || "We got your message",
+  message:
+    data.forms?.autoReply?.message ||
+    "Thank you for contacting Cooperative Community Development. We received your message and will reply soon.",
+};
 
 /** Event expiry. Default: hide events the day after their calendar date. */
 export const eventRules = {

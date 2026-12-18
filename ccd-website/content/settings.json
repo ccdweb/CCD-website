@@ -37,6 +37,7 @@
   "analytics": {
     "ga4": ""
   },
+  "forms": {"recipients": {"contact": "", "estimate": "", "volunteer": "", "newsletter": ""}, "autoReply": {"enabled": false, "subject": "We got your message", "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon."}},
   "events": {"hidePast": true, "keepDays": 0},
   "donation": {
     "amounts": [
