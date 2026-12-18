@@ -152,7 +152,14 @@ async function card(pr) {
   pub.onclick = async () => {
     if (!confirm("Publish this change to the live website?")) return;
     pub.disabled = dis.disabled = true; pub.textContent = "Publishing...";
-    const r = await gh(`/pulls/${pr.number}/merge`, { method: "PUT", body: JSON.stringify({ merge_method: "squash" }) });
+    // Other edits may have gone live since this draft was started; bring the draft up to date first.
+    let r;
+    for (let i = 0; i < 6; i++) {
+      r = await gh(`/pulls/${pr.number}/merge`, { method: "PUT", body: JSON.stringify({ merge_method: "squash" }) });
+      if (r.ok || i === 5) break;
+      await gh(`/pulls/${pr.number}/update-branch`, { method: "PUT", body: JSON.stringify({}) });
+      await new Promise((res) => setTimeout(res, 3000));
+    }
     if (!r.ok) { pub.disabled = dis.disabled = false; pub.textContent = "Approve and publish"; return alert("Could not publish: " + ((await r.json()).message || r.status)); }
     await gh(`/git/refs/heads/${pr.head.ref}`, { method: "DELETE" });
     done("ok", "Published. It will be on the live website in about a minute.");
