@@ -1,0 +1,27 @@
+# Daily health check. If the website, the editor or a form stops working, this
+# run fails and GitHub emails everyone who watches this repository - no setup,
+# no dashboards. Run it any time: Actions tab > "Site health" > Run workflow.
+name: Site health
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Public pages and editor load
+        run: |
+          fail=0
+          for p in / /about /programs /donate /contact /events /admin/ /admin/config.yml /es /api/auth; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "https://ccdgroup.vercel.app$p")
+            echo "$p -> $code"
+            [ "$code" -ge 200 ] && [ "$code" -lt 400 ] || fail=1
+          done
+          exit $fail
+      - name: Form endpoint answers
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://ccdgroup.vercel.app/api/submit \
+            -H 'Content-Type: application/json' -d '{"type":"contact","payload":{"website":"health-check"}}')
+          echo "forms -> $code"
+          [ "$code" = "200" ]

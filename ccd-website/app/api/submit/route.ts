@@ -88,9 +88,10 @@ export async function POST(req: Request) {
 
   const canStore = Boolean(url && key);
   const canEmail = Boolean(resendKey && recipients.length);
+  const canHook = Boolean(process.env.FORM_WEBHOOK_URL);
 
   // Nothing configured yet — acknowledge without claiming delivery.
-  if (!canStore && !canEmail) {
+  if (!canStore && !canEmail && !canHook) {
     return NextResponse.json({ ok: true, stored: false });
   }
 
@@ -117,7 +118,7 @@ export async function POST(req: Request) {
   }
 
   async function send(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch(`${process.env.RESEND_API_URL || "https://api.resend.com"}/emails`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` },
       body: JSON.stringify({
@@ -146,9 +147,31 @@ export async function POST(req: Request) {
     return sent.some(Boolean);
   }
 
+  // Optional hook for no-code tools (Zapier, Make, Microsoft Power Automate):
+  // every submission is also POSTed there as JSON, so staff can build their own
+  // follow-ups (add to a spreadsheet, post in Teams, ...) without a developer.
+  // The URL is an environment variable, not a CMS setting, because this
+  // repository is public and a webhook address is effectively a password.
+  const webhook = process.env.FORM_WEBHOOK_URL;
+  async function hook(): Promise<boolean> {
+    try {
+      const res = await fetch(webhook as string, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ form: type, submittedAt: new Date().toISOString(), ...payload }),
+      });
+      if (!res.ok) console.error("submit webhook_failed", type, res.status);
+      return res.ok;
+    } catch (e) {
+      console.error("submit webhook_threw", type, e);
+      return false;
+    }
+  }
+
   // Both routes are tried; the enquiry survives either one failing.
   const attempts: Promise<boolean>[] = [];
   if (canEmail) attempts.push(email());
+  if (webhook) attempts.push(hook());
   if (canStore) attempts.push(store());
 
   const results = await Promise.allSettled(attempts);
