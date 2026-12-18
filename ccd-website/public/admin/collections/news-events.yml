@@ -21,9 +21,9 @@ collections:
             widget: list
             summary: '{{title}}'
             fields:
-              - { name: id, label: Short name, widget: string, hint: 'Lowercase, dashes instead of spaces. Used in the link to this article.' }
+              - { name: id, label: Short name, widget: string, hint: 'Lowercase, dashes instead of spaces. Used in the link to this article. Set once and never change it; every item needs a different one.' }
               - { name: title, label: Headline, widget: string }
-              - { name: meta, label: Date line, widget: string, hint: 'For example: Jun 2026 · Baltimore Sun' }
+              - { name: meta, label: Small label above the headline, widget: string, hint: 'For example PRESS or Jun 2026 · Baltimore Sun' }
               - { name: thumb, label: Photo, widget: image, choose_url: true }
               - { name: excerpt, label: Short summary, widget: text, hint: 'One or two sentences shown in the list.' }
               - { name: body, label: Full article, widget: text }
@@ -52,16 +52,20 @@ collections:
             fields:
               - { name: id, label: Short name, widget: string, hint: 'Lowercase, dashes instead of spaces.' }
               - { name: title, label: Event name, widget: string }
-              - { name: date, label: Month, widget: string, hint: 'For example JUN' }
-              - { name: day, label: Day, widget: string, hint: 'For example 21' }
+              - { name: date, label: Date shown, widget: string, hint: 'Short date as on the site, for example Jul 18' }
+              - { name: day, label: Weekday, widget: string, hint: 'For example SATURDAY' }
               - { name: time, label: Time, widget: string }
               - { name: location, label: Place, widget: string }
               - { name: cost, label: Cost, widget: string, hint: 'For example Free' }
-              - { name: tag, label: Category label, widget: string }
+              - { name: tag, label: Label shown beside the date, widget: string, hint: 'For example FREE - ALL AGES' }
               - name: tagColor
                 label: Category colour
                 widget: select
-                options: [green, gold, blue, slate]
+                options:
+                  - { label: Green, value: '#198052' }
+                  - { label: Blue, value: '#0676A5' }
+                  - { label: Gold (dark, readable), value: '#8a6d00' }
+                  - { label: Slate grey, value: '#5b6b72' }
               - { name: thumb, label: Photo, widget: image, choose_url: true }
               - { name: blurb, label: Short summary, widget: text }
               - { name: body, label: Full description, widget: text }

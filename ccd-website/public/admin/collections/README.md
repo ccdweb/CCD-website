@@ -17,6 +17,7 @@ admin/
     brew.yml              The 4th Brew's coffees and brewing guide
     photos.yml            slideshow, before/after pairs, map pins
     translations.yml      the language dictionaries
+    wording.yml           every fixed heading/button the site writes itself
     settings.yml          contact details, menus, payment links
 ```
 
