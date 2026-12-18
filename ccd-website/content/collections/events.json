@@ -2,9 +2,9 @@
   "items": [
     {
       "id": "ev1",
-      "date": "Jul 18",
+      "date": "",
       "day": "SATURDAY",
-      "title": "Community Co-op Market",
+      "title": "Community Co-op Market (PREVIEW TEST)",
       "thumb": "/media/market-vendors-table.jpg",
       "tag": "FREE - ALL AGES",
       "tagColor": "#198052",
@@ -25,7 +25,8 @@
         "/media/event-coopway-1.jpg",
         "/media/event-coopway-2.jpg",
         "/media/event-coopway-3.jpg"
-      ]
+      ],
+      "isoDate": "2027-01-09"
     },
     {
       "id": "ev2",
