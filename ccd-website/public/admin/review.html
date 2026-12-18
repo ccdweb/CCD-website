@@ -123,15 +123,32 @@ async function raw(path, ref) {
 
 async function card(pr) {
   const files = (await (await gh(`/pulls/${pr.number}/files?per_page=100`)).json()).filter((f) => /\.json$/.test(f.filename));
-  let changes = "", preview = "";
+  let changes = "";
+  const drafts = [];
+  let show = null;
+  // Which public page best shows each kind of change.
+  const SHOWN_ON = { events: "events", news: "news", team: "team", interns: "team", partners: "partners", supporters: "partners",
+    testimonials: "home", "home-hero": "home", "project-pins": "projects", "brew-products": "shop", "brewing-methods": "brewing",
+    "membership-tiers": "membership", directory: "contact", "before-after": "clean-and-green", "cleangreen-services": "clean-and-green" };
   for (const f of files) {
     const info = fileTitle(f.filename);
     const [a, b] = await Promise.all([raw(f.filename, pr.base.sha), raw(f.filename, pr.head.sha)]);
     const list = []; diff(a, b, [], list);
     changes += `<h3>${esc(info.title)}</h3>` + (list.length ? list.map(renderChange).join("") : `<p class="who">No visible difference.</p>`);
-    if (info.kind === "page" && !preview)
-      preview = `<iframe title="Preview" src="/preview?slug=${encodeURIComponent(info.slug)}&branch=${encodeURIComponent(pr.head.ref)}"></iframe>`;
+    const rel = f.filename.replace(/^ccd-website\//, "");
+    let m;
+    if (info.kind === "page") show = show || { slug: info.slug, dir: "pages" };
+    else if ((m = rel.match(/^content\/projects\/([a-z0-9-]+)\.json$/))) show = show || { slug: m[1], dir: "projects" };
+    else if (/^content\/(collections\/[a-z-]+|navigation|settings|wording)\.json$/.test(rel)) {
+      drafts.push(rel);
+      const key = rel.replace(/^content\/collections\//, "").replace(/\.json$/, "");
+      const slug = SHOWN_ON[key] || (rel.endsWith("settings.json") ? "contact" : "home");
+      show = show || { slug, dir: "pages" };
+    }
   }
+  const preview = show
+    ? `<iframe title="Preview" src="/preview?slug=${encodeURIComponent(show.slug)}&dir=${show.dir}&branch=${encodeURIComponent(pr.head.ref)}${drafts.map((d) => "&draft=" + encodeURIComponent(d)).join("")}"></iframe>`
+    : "";
   const el = document.createElement("section");
   el.className = "card";
   el.innerHTML = `
@@ -139,7 +156,7 @@ async function card(pr) {
       <span class="who">by ${esc(pr.user.login)} \u00b7 ${new Date(pr.updated_at).toLocaleString()}</span></div>
     <div class="body">
       <div class="changes"><h3 style="color:var(--ink)">What changed</h3>${changes || "<p class='who'>No content changes.</p>"}</div>
-      <div class="pv"><h3>How it will look</h3>${preview || `<p class="none">A picture is not available for this kind of change. The words on the left are exactly what will go live.</p>`}</div>
+      <div class="pv"><h3>How it will look</h3>${preview || `<p class="none">Translations cannot be shown as a picture. The words on the left are exactly what will go live.</p>`}</div>
     </div>
     <div class="actions">
       <button class="publish">Approve and publish</button>

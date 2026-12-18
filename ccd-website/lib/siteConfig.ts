@@ -89,6 +89,27 @@ export const siteConfig = {
   },
 };
 
+/** Draft preview only: load a draft settings.json into the live config objects. */
+export function applyPreviewSettings(json: Settings): void {
+  const d = data as unknown as Record<string, Record<string, unknown>>;
+  const sc = siteConfig as unknown as Record<string, Record<string, unknown>>;
+  for (const [section, value] of Object.entries(json)) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+    Object.assign(d[section] ??= {}, value);
+    if (section === "contact") {
+      for (const [k, v] of Object.entries(value)) {
+        try { sc.contact[k] = v; } catch { /* derived field (read-only getter) */ }
+      }
+    }
+  }
+  if (json.events) {
+    eventRules.hidePast = json.events.hidePast ?? true;
+    eventRules.keepDays = Math.max(0, Math.floor(Number(json.events.keepDays) || 0));
+  }
+  const amounts = (json.donation?.amounts ?? []).filter((n) => Number.isFinite(n) && n > 0).slice(0, 6);
+  donationAmounts.splice(0, donationAmounts.length, ...(amounts.length ? amounts : [25, 50, 100, 500]));
+}
+
 // Return the first non-empty, non-placeholder link from the candidates.
 export function firstLink(...candidates: (string | undefined | null)[]): string {
   for (const c of candidates) {

@@ -118,6 +118,12 @@ const wording = new Map<string, string>(
  * edited in /admin shows the new English; other languages use a translation of
  * the new text if there is one, otherwise the new English.
  */
+/** Draft preview only: swap in a draft wording.json. */
+export function applyPreviewWording(items: { original: string; text: string }[]): void {
+  wording.clear();
+  for (const { original, text } of items) if (text && text !== original) wording.set(original, text);
+}
+
 export function t(dict: Dictionary | undefined, source: string): string {
   if (!source) return source;
   const edited = wording.get(source);

@@ -112,3 +112,45 @@ export const supporterLogos = load<SupporterLogo>(supportersData);
 export const testimonials = load<Testimonial>(testimonialsData);
 
 export const partnerNames = partners.map((p) => p.name);
+
+// --- Draft preview ----------------------------------------------------------
+// The review page (/review) shows a draft "as if live" by loading the draft's
+// JSON files into these same in-memory collections BEFORE the page renders.
+// Production pages never call this.
+const registry: Record<string, unknown[]> = {
+  "before-after": beforeAfterPairs,
+  "brew-products": brewProducts,
+  "brewing-methods": brewingMethods,
+  "cleangreen-services": cleanGreenServices,
+  directory: serviceDirectory,
+  events,
+  "home-hero": homeHeroSlides,
+  interns,
+  "membership-tiers": membershipTiers,
+  news,
+  partners,
+  "project-pins": projectPins,
+  supporters: supporterLogos,
+  team: leadership,
+  testimonials,
+};
+
+/** @param file e.g. "content/collections/events.json" */
+export function applyPreviewDraft(file: string, json: unknown): void {
+  const data = json as Record<string, unknown>;
+  if (file === "content/navigation.json") {
+    const nav = navigation as unknown as Record<string, unknown>;
+    for (const [k, v] of Object.entries(data)) {
+      const cur = nav[k];
+      if (Array.isArray(cur) && Array.isArray(v)) cur.splice(0, cur.length, ...v);
+      else if (cur && typeof cur === "object" && v && typeof v === "object") {
+        for (const key of Object.keys(cur)) delete (cur as Record<string, unknown>)[key];
+        Object.assign(cur, v);
+      } else nav[k] = v;
+    }
+    return;
+  }
+  const name = file.replace(/^content\/collections\//, "").replace(/\.json$/, "");
+  const list = registry[name];
+  if (list && Array.isArray(data.items)) list.splice(0, list.length, ...(resolve(data.items) as unknown[]));
+}
