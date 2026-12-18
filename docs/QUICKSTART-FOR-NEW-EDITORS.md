@@ -49,3 +49,11 @@ Every waiting draft is a card showing:
 - **What changed:** old text in red, new text in green, with plain names like "Top of the page > Headline".
 - **How it will look:** the real page with the change applied (for pages).
 - **Approve and publish** puts it on the live website in about a minute. **Discard this draft** throws it away. **Keep editing** goes back to the editor.
+
+## Click the page to edit it
+
+In the editor, the right-hand side is the real page. **Hover over any part and it gets a yellow outline. Click it and that block opens on the left, ready to edit (text, image, links).**
+
+Some blocks show a shared list, for example the membership levels, the team, the events or the partners. When you click one of those you get two buttons: **Edit its heading and text here**, or a second button that jumps straight to the list itself (for example **Edit the membership levels and prices**).
+
+The review page (`/review`) now shows a preview of every kind of change, including events, news, people, menus and settings, with the draft applied as if it were live.
