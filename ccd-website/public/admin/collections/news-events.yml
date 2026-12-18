@@ -52,8 +52,9 @@ collections:
             fields:
               - { name: id, label: Short name, widget: string, hint: 'Lowercase, dashes instead of spaces.' }
               - { name: title, label: Event name, widget: string }
-              - { name: date, label: Date shown, widget: string, hint: 'Short date as on the site, for example Jul 18' }
-              - { name: day, label: Weekday, widget: string, hint: 'For example SATURDAY' }
+              - { name: isoDate, label: Calendar date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false, hint: 'Pick the day. The date and weekday below fill in by themselves, and the event hides itself after this day (turn that off in Settings > Events). Leave empty and it always shows.' }
+              - { name: date, label: Date shown (optional), widget: string, required: false, hint: 'Only if you want different wording, for example Jul 18. Left empty, it is worked out from the calendar date.' }
+              - { name: day, label: Weekday shown (optional), widget: string, required: false, hint: 'Left empty, it is worked out from the calendar date.' }
               - { name: time, label: Time, widget: string }
               - { name: location, label: Place, widget: string }
               - { name: cost, label: Cost, widget: string, hint: 'For example Free' }

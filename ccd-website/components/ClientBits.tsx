@@ -23,6 +23,7 @@ import {
   type BrewVariant,
 } from "@/lib/siteData";
 import { actionLink, donationAmounts } from "@/lib/siteConfig";
+import { withDisplayDate, visibleEvents } from "@/lib/events";
 import {
   addLine,
   cartCount,
@@ -993,7 +994,14 @@ type FeedItem = {
 export function NewsEvents() {
   const [openId, setOpenId] = useState<string | null>(null);
   const t = useT();
-  const eventList = useTranslated(events);
+  const translatedEvents = useTranslated(events);
+  // Server HTML lists every event; the browser then hides ones whose day has passed.
+  const [clientNow, setClientNow] = useState<Date | null>(null);
+  useEffect(() => setClientNow(new Date()), []);
+  const eventList = useMemo(
+    () => (clientNow ? visibleEvents(translatedEvents, clientNow) : translatedEvents).map(withDisplayDate),
+    [translatedEvents, clientNow],
+  );
   const newsList = useTranslated(news);
   const allItems = useMemo<FeedItem[]>(
     () => [...eventList, ...newsList],

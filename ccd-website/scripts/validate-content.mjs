@@ -39,6 +39,7 @@ for (const f of files("content/projects")) {
 const ids = new Map();
 for (const f of ["news", "events"]) {
   for (const item of read(`content/collections/${f}.json`).items ?? []) {
+    if (item.isoDate && !/^\d{4}-\d{2}-\d{2}$/.test(item.isoDate)) errors.push(`Event "${item.title}" has a calendar date "${item.isoDate}" that is not a real date. Pick it again in the editor.`);
     if (!item.id) { errors.push(`An item in ${f} has no id. Every news article and event needs one.`); continue; }
     if (ids.has(item.id)) errors.push(`News/events share the id "${item.id}" ("${ids.get(item.id)}" and "${item.title}"). Give one a different id.`);
     ids.set(item.id, item.title);

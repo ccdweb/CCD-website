@@ -317,6 +317,8 @@ export type FeedEntry = {
   meta?: string;
   date?: string;
   day?: string;
+  /** Calendar day (YYYY-MM-DD). Optional; drives auto-hide and auto date/weekday. */
+  isoDate?: string;
   tag?: string;
   tagColor?: string;
   blurb?: string;

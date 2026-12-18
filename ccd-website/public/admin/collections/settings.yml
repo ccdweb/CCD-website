@@ -82,6 +82,14 @@ collections:
               - { name: membershipSignup, label: Membership sign-up, widget: string, required: false, hint: 'Empty until a payment platform is chosen.' }
               - { name: privacyPolicy, label: Privacy policy link, widget: string, required: false }
               - { name: instagramFeedEmbed, label: Instagram feed embed, widget: string, required: false }
+          - name: events
+            label: Events
+            widget: object
+            collapsed: true
+            hint: What happens to events after their date has passed.
+            fields:
+              - { name: hidePast, label: Hide events automatically after their date, widget: boolean, default: true, hint: 'Only events that have a "Calendar date" filled in are hidden. Events without one always stay.' }
+              - { name: keepDays, label: Keep showing for this many extra days, widget: number, value_type: int, min: 0, default: 0, hint: '0 = hide the day after the event.' }
           - name: donation
             label: Donation buttons
             widget: object

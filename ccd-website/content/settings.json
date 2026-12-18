@@ -37,6 +37,7 @@
   "analytics": {
     "ga4": ""
   },
+  "events": {"hidePast": true, "keepDays": 0},
   "donation": {
     "amounts": [
       25,

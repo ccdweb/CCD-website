@@ -24,3 +24,8 @@
 
 ## Who to ask
 Site admin: ______________________  (fill in a CCD staff name, not a developer)
+
+## Shortcuts
+
+- **Edit this page:** scroll to the bottom of any page on the website and click "Staff: edit this page". It opens that page in the editor.
+- **Events hide themselves:** when you add an event, pick its **Calendar date**. The date and weekday fill in on their own, and the event disappears the day after. To keep past events visible, or keep them a few extra days, go to Settings > Events.

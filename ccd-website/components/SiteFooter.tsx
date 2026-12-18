@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { navigation, siteConfig } from "@/lib/siteData";
 import { activeSocials } from "@/lib/siteConfig";
@@ -15,6 +16,8 @@ export function SiteFooter() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const t = useT();
+  // Staff shortcut: opens this page straight in the editor (asks to sign in first).
+  const slug = (usePathname() ?? "").replace(/^\/(am|ar|es|fr|ht|ko|vi|zh|en)(?=\/|$)/, "").split("/").filter(Boolean)[0] || "home";
   // The columns used to be hardcoded here, which meant editing them in the CMS
   // changed the menu and not the footer. They come from the same file now.
   const nav = useTranslated(navigation);
@@ -106,6 +109,9 @@ export function SiteFooter() {
             .replace("{year}", String(new Date().getFullYear()))
             .replace("{org}", siteConfig.org.legalName)}
         </span>
+        <a href={`/admin/#/collections/pages/entries/${slug}`} rel="nofollow" style={{ opacity: 0.6, fontSize: "0.8em" }}>
+          Staff: edit this page
+        </a>
         <span className="footer-member">
           <img
             className="footer-mano"
