@@ -82,6 +82,77 @@
           if (latest) push(e.source);
         }
       });
+      // Click a part of the preview -> open that block in the editor.
+      // Blocks that show a shared list (membership levels, team, events...) also
+      // offer a button to the place where that list is edited.
+      const EDIT = {
+        membershipTiers: [["Edit the membership levels and prices", "#/collections/programs/entries/membership-tiers"]],
+        membershipFaq: [["Edit the questions and answers", "#/collections/wording/entries/wording"]],
+        testimonials: [["Edit the quotes from neighbours", "#/collections/partners/entries/testimonials"]],
+        partnerWall: [["Edit the partners and funders", "#/collections/partners/entries/partners"], ["Edit the supporter logos", "#/collections/partners/entries/supporters"]],
+        teamFull: [["Edit the team", "#/collections/people/entries/team"], ["Edit the interns", "#/collections/people/entries/interns"]],
+        aboutTeam: [["Edit the team", "#/collections/people/entries/team"]],
+        directory: [["Edit who to contact", "#/collections/people/entries/directory"]],
+        products: [["Edit the coffee products", "#/collections/brew/entries/brew-products"]],
+        beforeAfter: [["Edit the before and after photos", "#/collections/photos/entries/before-after"]],
+        projectMap: [["Edit the map pins", "#/collections/photos/entries/project-pins"]],
+        newsEvents: [["Edit the events", "#/collections/news-events/entries/events"], ["Edit the news", "#/collections/news-events/entries/news"]],
+        eventsFull: [["Edit the events", "#/collections/news-events/entries/events"], ["Edit the news", "#/collections/news-events/entries/news"]],
+        estimateForm: [["Edit the services list", "#/collections/programs/entries/cleangreen-services"]],
+        donatePanel: [["Edit the donation amounts and links", "#/collections/settings/entries/contact"]],
+        contactPanel: [["Edit the phone, address and email", "#/collections/settings/entries/contact"]],
+      };
+      const wait = async (fn, ms = 4000) => {
+        for (let t = 0; t < ms; t += 100) { const v = fn(); if (v) return v; await new Promise((r) => setTimeout(r, 100)); }
+        return null;
+      };
+      const field = (label) => [...document.querySelectorAll(".field-wrapper")].find((f) => f.textContent.trim().startsWith(label));
+      const flash = (el) => { el.style.transition = "box-shadow .3s"; el.style.boxShadow = "0 0 0 4px #f5b700"; setTimeout(() => (el.style.boxShadow = ""), 1800); };
+      const open = (el) => {
+        const b = el.querySelector("button[aria-expanded]");
+        if (b && b.getAttribute("aria-expanded") === "false") b.click();
+        el.scrollIntoView({ block: "start", behavior: "smooth" });
+        flash(el);
+      };
+      async function openBlock(which) {
+        if (which === "hero") {
+          const f = await wait(() => field("Top of the page"));
+          if (f) open(f);
+          return;
+        }
+        const f = await wait(() => field("Page blocks"));
+        if (!f) return;
+        f.scrollIntoView({ block: "start" });
+        const item = await wait(() => f.querySelector(".item-list")?.querySelectorAll(":scope > .item-wrapper > .item")[+which]);
+        if (item) open(item);
+      }
+      function chooser(which, targets) {
+        document.getElementById("ccd-choose")?.remove();
+        const box = document.createElement("div");
+        box.id = "ccd-choose";
+        box.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#1a2b33;color:#fff;padding:16px 20px;border-radius:14px;font:15px system-ui;box-shadow:0 8px 30px #0006;display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:90vw";
+        const mk = (text, fn, main) => {
+          const b = document.createElement("button");
+          b.textContent = text;
+          b.style.cssText = "font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:" + (main ? "#f5b700;color:#1a1a1a" : "#fff;color:#1a2b33");
+          b.onclick = () => { box.remove(); fn(); };
+          return b;
+        };
+        const label = document.createElement("span");
+        label.textContent = "This part of the page:";
+        box.append(label, mk("Edit its heading and text here", () => openBlock(which), true));
+        for (const [text, hash] of targets) box.append(mk(text, () => { location.hash = hash; }));
+        const x = mk("Cancel", () => {});
+        x.style.background = "transparent"; x.style.color = "#cfd8dc";
+        box.append(x);
+        document.body.append(box);
+      }
+      addEventListener("message", (e) => {
+        if (e.origin !== location.origin || e.data?.type !== "ccd-edit") return;
+        const targets = EDIT[e.data.sectionType];
+        if (targets) chooser(e.data.block, targets);
+        else openBlock(e.data.block);
+      });
       const h = window.h || ((tag, props, ...kids) => window.React.createElement(tag, props, ...kids));
       const PagePreview = ({ entry }) => {
         const raw = entry.get ? entry.get("data") : entry.data;
