@@ -108,11 +108,11 @@ function diff(a, b, path, out) {
   } else out.push({ path, from: a, to: b });
 }
 function renderChange(c) {
-  const where = esc(c.path.join(" \u203a "));
+  const where = esc(c.path.filter((p) => p !== "List").join(" \u203a "));
   if ("added" in c) return `<div class="chg"><b><span class="tag">ADDED</span>${where}</b><div class="new">${esc(show(isObj(c.added) ? nameOf(c.added) || "new item" : c.added))}</div></div>`;
   if ("removed" in c) return `<div class="chg"><b><span class="tag rm">REMOVED</span>${where}</b><div class="old">${esc(show(isObj(c.removed) ? nameOf(c.removed) || "item" : c.removed))}</div></div>`;
   const had = c.from === undefined || c.from === "";
-  return `<div class="chg"><b>${where}</b>${had ? "" : `<div class="old">${esc(show(c.from))}</div>`}<div class="new">${esc(c.to === undefined ? "(cleared)" : show(c.to))}</div></div>`;
+  return `<div class="chg"><b>${where}</b>${had ? "" : `<div class="old">${esc(show(c.from))}</div>`}<div class="new">${esc(c.to === undefined || c.to === "" ? "(left empty)" : show(c.to))}</div></div>`;
 }
 
 // ---- data ------------------------------------------------------------------
