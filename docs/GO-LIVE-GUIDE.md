@@ -94,7 +94,7 @@ Choose this if CCD wants zero hosting cost and no card that can lapse. It is big
 3. **Email sending.** Verify `ccdgroup.org` in Resend (Domains, Add Domain). Use a sending subdomain such as `send.ccdgroup.org` so the Microsoft 365 email records are not disturbed. Add the DNS records Resend shows, then set `FORM_EMAIL_FROM` (for example `CCD Website <website@send.ccdgroup.org>`) in the hosting settings. Until then forms and `/send` only deliver to `website@ccdgroup.org`.
 4. **Newsletter.** Add `MAILCHIMP_API_KEY` and `MAILCHIMP_LIST_ID` in the hosting settings (Mailchimp, Account, Extras, API keys; list ID is under Audience, Settings). CCD types these in themselves.
 5. **4th Brew shop (important).** In Shopify, Settings, Domains, add `shop.the4thbrew.com` and make it the primary domain, **before** changing any shop links, or checkouts break. Details in `docs/DEVELOPER-NOTES.md`.
-6. **Search engines.** Google Search Console (the verification TXT stays in DNS): submit `https://ccdgroup.org/sitemap.xml` if one exists, and check the home page is indexed. Old Wix addresses may need redirects; check a few important old links.
+6. **Search engines.** Google Search Console (the verification TXT stays in DNS): use URL Inspection on the home page and request indexing. (The site has no sitemap.xml yet; ask Aryan to add one if wanted.) Old Wix addresses may need redirects; check a few important old links.
 7. **Social and print.** Links already pointing at ccdgroup.org keep working. Update bios or flyers that used `ccdgroup.vercel.app`.
 8. **Final checks.**
 ```
