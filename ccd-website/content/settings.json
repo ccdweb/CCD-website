@@ -36,7 +36,7 @@
   },
   "events": {
     "hidePast": true,
-    "keepDays": 0
+    "keepDays": 3
   },
   "donation": {
     "amounts": [
