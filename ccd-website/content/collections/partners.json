@@ -2,7 +2,7 @@
   "items": [
     {
       "name": "Baltimore Roundtable for Economic Democracy (BRED)",
-      "description": "Supported CCD's acquisition of the Jarbo Brothers facility and the co-op's economic-democracy work.",
+      "description": "Supported CCD's acquisition of the Jarbo Brothers facility and the co-op's economic-democracy work. Thank you for your support.",
       "url": "https://www.baltimoreroundtable.org",
       "category": "funder",
       "logo": "/media/logo-bred.png"
@@ -11,13 +11,15 @@
       "name": "Neighborhood Design Center",
       "description": "Helps CCD finalize site plans and engage residents on the Center for Social Impact.",
       "url": "https://ndc-md.org/",
-      "category": "design"
+      "category": "design",
+      "logo": ""
     },
     {
       "name": "ReGEN Consulting Group",
       "description": "Finalizing site plans and preliminary renderings for the Frederick Avenue development.",
       "url": "https://www.instagram.com/regenconsultinggroup/",
-      "category": "design"
+      "category": "design",
+      "logo": ""
     },
     {
       "name": "Civic Works Baltimore",
@@ -30,7 +32,8 @@
       "name": "Chesapeake Bay Trust",
       "description": "Supported native plantings and green infrastructure at the Oasis.",
       "url": "https://cbtrust.org/",
-      "category": "funder"
+      "category": "funder",
+      "logo": ""
     },
     {
       "name": "T.A.P. Inc. (The Arts Project)",
@@ -57,7 +60,8 @@
       "name": "Spring Meadow Farms",
       "description": "Partner on the Little Memorial Garden restoration.",
       "url": "https://springmeadowfarms.com/",
-      "category": "program"
+      "category": "program",
+      "logo": ""
     },
     {
       "name": "DeWalt",
@@ -70,19 +74,22 @@
       "name": "Catonsville Cooperative Market",
       "description": "Partner co-op supporting CCD's community market events and shoe drive drop-offs.",
       "url": "",
-      "category": "community"
+      "category": "community",
+      "logo": ""
     },
     {
       "name": "City Chill",
       "description": "Neighborhood partner and mural site on the walking tour.",
       "url": "",
-      "category": "community"
+      "category": "community",
+      "logo": ""
     },
     {
       "name": "BMore Fresh",
       "description": "Neighborhood barbershop partner on the walking tour.",
       "url": "",
-      "category": "community"
+      "category": "community",
+      "logo": ""
     },
     {
       "name": "Maryland Nonprofits",
