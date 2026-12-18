@@ -2,7 +2,7 @@
   "groups": [
     {
       "key": "about",
-      "label": "About Us",
+      "label": "About",
       "href": "/about",
       "active": "about",
       "items": [
