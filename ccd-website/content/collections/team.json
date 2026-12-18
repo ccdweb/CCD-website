@@ -3,66 +3,72 @@
     {
       "name": "Johnny Martin Jr.",
       "role": "CHIEF EXECUTIVE OFFICER",
-      "tagline": "Founder and visionary driving CCD's cooperative model.",
+      "order": 1,
+      "tagline": "Founder and visionary driving CCD's cooperative model. (edited in the new CMS)",
       "bio": "Johnny Martin Jr. is an Irvington native who founded Cooperative Community Development in January 2020 after years of watching investment promises fail to materialize in his neighborhood. Starting with a single reclaimed vacant lot in 2019, he built a member-governed co-op that now owns a 5,000 sq ft building on Frederick Avenue and operates programs across housing, food, green space, and enterprise.",
       "quote": "\"The community does not need saving from outside. It needs ownership from within.\"",
       "email": "johnny@ccdgroup.org",
-      "photo": "",
-      "order": 1
+      "photo": ""
     },
     {
       "name": "Robert Morina IV",
       "role": "OPERATIONS COORDINATOR",
+      "order": 2,
       "tagline": "Coordinates operations, partners, and CCD's green spaces.",
       "bio": "Robert keeps CCD's day-to-day moving by managing partner relationships, coordinating operations, and leading the co-op's green space work across Irvington.",
+      "quote": "",
       "email": "robert@ccdgroup.org",
-      "photo": "",
-      "order": 2
+      "photo": ""
     },
     {
       "name": "Tracy Hill",
       "role": "SPECIAL ASSISTANT",
+      "order": 3,
       "tagline": "Supports CCD's programs and handles reasonable accommodations.",
       "bio": "Tracy Hill supports CCD's leadership and programs, and is the point of contact for reasonable accommodations across CCD's spaces and events.",
+      "quote": "",
       "email": "tracy@ccdgroup.org",
-      "photo": "",
-      "order": 3
+      "photo": ""
     },
     {
       "name": "Marquita Fullard",
       "role": "EVENTS MANAGER",
+      "order": 4,
       "tagline": "Runs the Community Market and CCD's public events.",
       "bio": "Marquita Fullard manages CCD's events program, from the Community Co-op Market to seasonal celebrations and facilities bookings.",
+      "quote": "",
       "email": "{{contact.facilitiesEmail}}",
-      "photo": "",
-      "order": 4
+      "photo": ""
     },
     {
       "name": "Alex Bull",
       "role": "COMMUNITY RESOURCE COORDINATOR",
+      "order": 5,
       "tagline": "Connects neighbors to community resources.",
       "bio": "Alex Bull coordinates community resources at CCD, helping neighbors find the programs, services, and support they need.",
+      "quote": "",
       "email": "{{contact.email}}",
-      "photo": "",
-      "order": 5
+      "photo": ""
     },
     {
       "name": "Francis",
       "role": "CLEAN & GREEN LEAD",
+      "order": 6,
       "tagline": "Leads nine outdoor services across Irvington.",
       "bio": "Francis leads the Clean & Green crew, delivering outdoor maintenance services across Irvington and nearby communities.",
+      "quote": "",
       "email": "{{contact.cleanGreenEmail}}",
-      "photo": "",
-      "order": 6
+      "photo": ""
     },
     {
       "name": "Arianna",
       "role": "COMMUNITY ENGAGEMENT COORDINATOR",
+      "order": 7,
       "tagline": "Keeps members and neighbors connected to the co-op.",
       "bio": "Arianna manages member relationships and outreach so people know what is happening, feel welcomed into the co-op, and have clear ways to get involved.",
+      "quote": "",
       "email": "{{contact.email}}",
-      "photo": "",
-      "order": 7
+      "photo": ""
     }
   ]
 }
