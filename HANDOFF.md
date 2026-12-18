@@ -31,9 +31,11 @@ temporary address until someone finishes the move.
 Everything else in this document can wait. These cannot, because they all depend
 on an account belonging to a person who has left.
 
-### 1. Get the website's code onto a CCD-owned GitHub account
+### 1. ✅ DONE — the code is on CCD's GitHub organisation (`ccdweb`)
 
-The code lives at **https://github.com/heyaryansingh/CCD-website** — a personal
+_(Kept below for the record. Remaining step: confirm the `CCD Website Editor` OAuth app is also owned by the organisation.)_
+
+The code used to live on a personal account; it is now at **https://github.com/ccdweb/CCD-website**. Before the move it was on a personal
 account. If that account is closed, renamed, or simply forgotten, CCD loses the
 website's source code *and* the staff editing tool, which saves into it.
 
@@ -63,7 +65,7 @@ a personal laptop. Blank rows are where the handoff is currently incomplete.
 
 | Account | What it is for | Who owns it now | Should be owned by |
 |---|---|---|---|
-| GitHub `heyaryansingh/CCD-website` | The website's code and all staff edits | A departing intern's personal account | A CCD organisation |
+| GitHub `ccdweb/CCD-website` | The website's code and all staff edits | CCD organisation (done) | CCD organisation |
 | GitHub OAuth App "CCD Website Editor" | Makes "Sign in with GitHub" work at `/admin` | Same personal account | A CCD organisation |
 | Vercel project `ccdgroup` | Hosts the new site today | | Retired after the Cloudflare move |
 | Cloudflare | Will host the new site | **Not created yet** | A CCD email address |
@@ -141,7 +143,7 @@ purchase. Details in [docs/DEVELOPER-NOTES.md](docs/DEVELOPER-NOTES.md).
 
 Send them three things:
 
-1. This repository: https://github.com/heyaryansingh/CCD-website
+1. This repository: https://github.com/ccdweb/CCD-website
 2. **[ccd-website/README.md](ccd-website/README.md)** — how the site is built.
    They should read it before changing anything.
 3. Whichever of the three unfinished items above you want done.

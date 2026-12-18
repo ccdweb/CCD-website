@@ -28,7 +28,7 @@ On Cloudflare this is CLOUDFLARE-CUTOVER.md step 6. What was done on Vercel:
 
 1. https://vercel.com/account/login-connections → connect your **GitHub** account
 2. Open the **ccdgroup** project → **Settings → Git** → connect
-   `heyaryansingh/CCD-website`
+   `ccdweb/CCD-website`
 3. In **Settings → General**, set **Root Directory** to `ccd-website`
 
    > This matters. The app is in a subfolder. Deploys have been run with the CLI
@@ -76,7 +76,7 @@ you land in the editor. Before this step it correctly shows a
 
 Repo write access *is* the permission model — there is no separate CMS user list.
 
-GitHub → `heyaryansingh/CCD-website` → **Settings → Collaborators** → add each
+GitHub → `ccdweb/CCD-website` → **Settings → Collaborators** → add each
 person with **Write**. They need a free GitHub account.
 
 To revoke someone's editing, remove them here. Nothing else to change.

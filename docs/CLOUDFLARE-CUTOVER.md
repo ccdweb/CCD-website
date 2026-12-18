@@ -325,7 +325,7 @@ Without this, CMS saves commit to GitHub but the site never rebuilds — the sam
 trap Vercel had.
 
 Cloudflare → Workers & Pages → `ccdgroup` → Settings → **Builds** → connect the
-`heyaryansingh/CCD-website` repository:
+`ccdweb/CCD-website` repository:
 
 | Field | Value |
 |---|---|
