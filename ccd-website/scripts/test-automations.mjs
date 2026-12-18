@@ -4,6 +4,12 @@
 import http from "node:http";
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+// Recipients come from content/settings.json (editable in the CMS); the test follows whatever is set.
+const settings = JSON.parse(readFileSync("content/settings.json", "utf8"));
+const contactTo = (settings.forms?.recipients?.contact || settings.contact.email).split(/[,;\s]+/).filter(Boolean);
+const failFirst = contactTo[0]; // this address always fails, to prove it cannot block anything else
 
 const got = []; // everything the fake services received
 const fake = http.createServer((req, res) => {
@@ -20,7 +26,7 @@ const fake = http.createServer((req, res) => {
       res.setHeader("content-type", "application/json");
       return res.end(JSON.stringify({ members: [{ email_address: "s1@sub.test" }, { email_address: "s2@sub.test" }] }));
     }
-    if (req.url === "/emails" && json.to?.[0] === "bad@fail.test") { res.statusCode = 500; return res.end("no"); }
+    if (req.url === "/emails" && json.to?.[0] === failFirst) { res.statusCode = 500; return res.end("no"); }
     res.end("{}");
   });
 });
@@ -31,7 +37,6 @@ const env = {
   PORT: "3999",
   RESEND_API_KEY: "test",
   RESEND_API_URL: "http://localhost:4777",
-  FORM_EMAIL_TO: "a@ccd.test, bad@fail.test, b@ccd.test",
   FORM_WEBHOOK_URL: "http://localhost:4777/hook",
   GITHUB_API_URL: "http://localhost:4777",
   MAILCHIMP_API_KEY: "key-us9",
@@ -50,7 +55,7 @@ try {
   assert.equal((await r.json()).ok, true, "contact accepted even though one recipient failed");
   const mails = got.filter((g) => g.path === "/emails");
   const to = mails.map((m) => m.json.to[0]).sort();
-  assert.deepEqual(to, ["a@ccd.test", "b@ccd.test", "bad@fail.test"], "one email per recipient");
+  assert.deepEqual(to, [...contactTo].sort(), "one email per recipient");
   assert(mails.every((m) => m.json.reply_to === "dana@example.org"), "reply goes to the sender");
   const hook = got.find((g) => g.path === "/hook");
   assert(hook && hook.json.form === "contact" && hook.json.first === "Dana", "webhook got the submission");
@@ -83,7 +88,10 @@ try {
   const batch = got.find((g) => g.path === "/emails/batch").json;
   assert.deepEqual(batch.map((e) => e.to[0]), ["s1@sub.test", "s2@sub.test"], "one private email each");
   assert(batch[0].text.includes("UNSUBSCRIBE"), "unsubscribe line");
-  assert.equal((await send("writer", { audience: "team", subject: "s", message: "m" })).status, 400, "empty team list says so");
+  const team = (settings.forms?.teamEmails || "").split(/[,;\s]+/).filter(Boolean);
+  const tr = await send("writer", { audience: "team", subject: "s", message: "m" });
+  if (team.length) assert.equal((await tr.json()).sent, team.length, "team update goes to the team list");
+  else assert.equal(tr.status, 400, "empty team list says so");
   assert.equal((await send("writer", { audience: "test", subject: "", message: "m", testTo: "me@x.org" })).status, 400, "needs a subject");
 
   console.log("automations ok");
