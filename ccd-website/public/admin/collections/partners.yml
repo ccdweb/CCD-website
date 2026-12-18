@@ -22,7 +22,7 @@ collections:
               - name: category
                 label: Type
                 widget: select
-                options: [program, community, funder, member]
+                options: [program, community, funder, member, design]
               - { name: logo, label: Logo, widget: image, required: false, choose_url: true }
 
       - name: supporters

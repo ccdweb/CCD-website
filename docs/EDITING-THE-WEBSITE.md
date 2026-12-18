@@ -99,6 +99,13 @@ Two things worth knowing:
 You do not have to translate a page before publishing it. Write it in English,
 publish, and the translations catch up afterwards.
 
+### Change a heading or button that is not in a page's blocks
+
+Some words, like "Five ways in." or "Choose your membership", are built into the
+site. **Wording** → search for the phrase as you see it on the site → change the
+**Shown on the site as** box → **Save**. Other languages show your new English
+until it is translated. Keep any `{curly}` bits exactly as they are.
+
 ### Change a phone number, email or address
 
 **Settings** → **Contact and organisation**.

@@ -23,6 +23,8 @@
 // the active one down. See components/LocaleProvider.tsx.
 // =============================================================================
 
+import wordingData from "../content/wording.json";
+
 export type Dir = "ltr" | "rtl";
 
 export type LocaleInfo = {
@@ -103,9 +105,24 @@ export function switchLocalePath(pathname: string, next: string): string {
   return localePath(base, next);
 }
 
-/** One string. Untranslated (or English) returns the source unchanged. */
+// Staff-edited wording (content/wording.json, "Wording" in /admin). Only phrases
+// whose text was actually changed are kept.
+const wording = new Map<string, string>(
+  (wordingData.items as { original: string; text: string }[])
+    .filter((i) => i.text && i.text !== i.original)
+    .map((i) => [i.original, i.text]),
+);
+
+/**
+ * One string. Untranslated (or English) returns the source unchanged. A phrase
+ * edited in /admin shows the new English; other languages use a translation of
+ * the new text if there is one, otherwise the new English.
+ */
 export function t(dict: Dictionary | undefined, source: string): string {
-  if (!dict || !source) return source;
+  if (!source) return source;
+  const edited = wording.get(source);
+  if (edited) return dict?.[edited] || edited;
+  if (!dict) return source;
   return dict[source] || source;
 }
 

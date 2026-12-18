@@ -1,0 +1,628 @@
+{
+  "items": [
+    {
+      "original": "{amount} toward the block.",
+      "text": "{amount} toward the block."
+    },
+    {
+      "original": "{item} added to cart",
+      "text": "{item} added to cart"
+    },
+    {
+      "original": "{n} items in cart",
+      "text": "{n} items in cart"
+    },
+    {
+      "original": "✓ Includes 1 vote",
+      "text": "✓ Includes 1 vote"
+    },
+    {
+      "original": "$ custom",
+      "text": "$ custom"
+    },
+    {
+      "original": "1 item in cart",
+      "text": "1 item in cart"
+    },
+    {
+      "original": "A future CCD intern or fellow role.",
+      "text": "A future CCD intern or fellow role."
+    },
+    {
+      "original": "Add to cart",
+      "text": "Add to cart"
+    },
+    {
+      "original": "after",
+      "text": "after"
+    },
+    {
+      "original": "After",
+      "text": "After"
+    },
+    {
+      "original": "Agricultural Access",
+      "text": "Agricultural Access"
+    },
+    {
+      "original": "Are you a member, resident, or Clean & Green customer? Share your story with CCD.",
+      "text": "Are you a member, resident, or Clean & Green customer? Share your story with CCD."
+    },
+    {
+      "original": "Availability",
+      "text": "Availability"
+    },
+    {
+      "original": "Become a member",
+      "text": "Become a member"
+    },
+    {
+      "original": "before",
+      "text": "before"
+    },
+    {
+      "original": "Before",
+      "text": "Before"
+    },
+    {
+      "original": "Book facilities",
+      "text": "Book facilities"
+    },
+    {
+      "original": "Brick by brick.",
+      "text": "Brick by brick."
+    },
+    {
+      "original": "Bringing neighborhood-owned retail back to the corridor.",
+      "text": "Bringing neighborhood-owned retail back to the corridor."
+    },
+    {
+      "original": "Building",
+      "text": "Building"
+    },
+    {
+      "original": "Building economic strength that stays on the block.",
+      "text": "Building economic strength that stays on the block."
+    },
+    {
+      "original": "Built for the block.",
+      "text": "Built for the block."
+    },
+    {
+      "original": "Buy on the4thbrew.com",
+      "text": "Buy on the4thbrew.com"
+    },
+    {
+      "original": "Can I cancel anytime?",
+      "text": "Can I cancel anytime?"
+    },
+    {
+      "original": "Cart",
+      "text": "Cart"
+    },
+    {
+      "original": "CCD home",
+      "text": "CCD home"
+    },
+    {
+      "original": "CCD is a nonprofit; consult your tax advisor on dues versus donations.",
+      "text": "CCD is a nonprofit; consult your tax advisor on dues versus donations."
+    },
+    {
+      "original": "CCD is building this role as the program grows.",
+      "text": "CCD is building this role as the program grows."
+    },
+    {
+      "original": "CCD location map",
+      "text": "CCD location map"
+    },
+    {
+      "original": "Check out",
+      "text": "Check out"
+    },
+    {
+      "original": "Choose a language",
+      "text": "Choose a language"
+    },
+    {
+      "original": "Choose your membership",
+      "text": "Choose your membership"
+    },
+    {
+      "original": "Clean & Green",
+      "text": "Clean & Green"
+    },
+    {
+      "original": "Clear",
+      "text": "Clear"
+    },
+    {
+      "original": "Close bio",
+      "text": "Close bio"
+    },
+    {
+      "original": "Close detail",
+      "text": "Close detail"
+    },
+    {
+      "original": "community",
+      "text": "community"
+    },
+    {
+      "original": "Contact",
+      "text": "Contact"
+    },
+    {
+      "original": "Continue donation",
+      "text": "Continue donation"
+    },
+    {
+      "original": "Copyright {year} {org}",
+      "text": "Copyright {year} {org}"
+    },
+    {
+      "original": "Cost:",
+      "text": "Cost:"
+    },
+    {
+      "original": "Custom donation amount",
+      "text": "Custom donation amount"
+    },
+    {
+      "original": "Decrease",
+      "text": "Decrease"
+    },
+    {
+      "original": "design",
+      "text": "design"
+    },
+    {
+      "original": "Details",
+      "text": "Details"
+    },
+    {
+      "original": "Do I have to live in the 21229 to join?",
+      "text": "Do I have to live in the 21229 to join?"
+    },
+    {
+      "original": "DONATE",
+      "text": "DONATE"
+    },
+    {
+      "original": "Dues fund programs directly. Voting members help decide what CCD does next.",
+      "text": "Dues fund programs directly. Voting members help decide what CCD does next."
+    },
+    {
+      "original": "Economic Independence",
+      "text": "Economic Independence"
+    },
+    {
+      "original": "Email",
+      "text": "Email"
+    },
+    {
+      "original": "Email address",
+      "text": "Email address"
+    },
+    {
+      "original": "Email CCD about this",
+      "text": "Email CCD about this"
+    },
+    {
+      "original": "Evenings",
+      "text": "Evenings"
+    },
+    {
+      "original": "Events on the block.",
+      "text": "Events on the block."
+    },
+    {
+      "original": "Facilities booking",
+      "text": "Facilities booking"
+    },
+    {
+      "original": "First name",
+      "text": "First name"
+    },
+    {
+      "original": "First name, email, and message are required.",
+      "text": "First name, email, and message are required."
+    },
+    {
+      "original": "Five ways in.",
+      "text": "Five ways in."
+    },
+    {
+      "original": "Food sovereignty and productive green spaces.",
+      "text": "Food sovereignty and productive green spaces."
+    },
+    {
+      "original": "FREE ESTIMATE",
+      "text": "FREE ESTIMATE"
+    },
+    {
+      "original": "Friends & supporters",
+      "text": "Friends & supporters"
+    },
+    {
+      "original": "funder",
+      "text": "funder"
+    },
+    {
+      "original": "gardening, carpentry, photography",
+      "text": "gardening, carpentry, photography"
+    },
+    {
+      "original": "General question",
+      "text": "General question"
+    },
+    {
+      "original": "Get directions",
+      "text": "Get directions"
+    },
+    {
+      "original": "Get the block report.",
+      "text": "Get the block report."
+    },
+    {
+      "original": "Give time, not just money.",
+      "text": "Give time, not just money."
+    },
+    {
+      "original": "grind",
+      "text": "grind"
+    },
+    {
+      "original": "Grind",
+      "text": "Grind"
+    },
+    {
+      "original": "H.E.A.R.T. is how CCD works.",
+      "text": "H.E.A.R.T. is how CCD works."
+    },
+    {
+      "original": "Hero slides",
+      "text": "Hero slides"
+    },
+    {
+      "original": "Homeownership",
+      "text": "Homeownership"
+    },
+    {
+      "original": "Homeownership and affordable housing for the community.",
+      "text": "Homeownership and affordable housing for the community."
+    },
+    {
+      "original": "How does voting work?",
+      "text": "How does voting work?"
+    },
+    {
+      "original": "How to take part",
+      "text": "How to take part"
+    },
+    {
+      "original": "IMPACT MAP",
+      "text": "IMPACT MAP"
+    },
+    {
+      "original": "Increase",
+      "text": "Increase"
+    },
+    {
+      "original": "INTERNS & FELLOWS",
+      "text": "INTERNS & FELLOWS"
+    },
+    {
+      "original": "Irvington · 21229 — map © OpenStreetMap contributors",
+      "text": "Irvington · 21229 — map © OpenStreetMap contributors"
+    },
+    {
+      "original": "Is my membership tax-deductible?",
+      "text": "Is my membership tax-deductible?"
+    },
+    {
+      "original": "Last name",
+      "text": "Last name"
+    },
+    {
+      "original": "LATEST NEWS",
+      "text": "LATEST NEWS"
+    },
+    {
+      "original": "Markets, meetings, volunteer days, and campaign updates from CCD.",
+      "text": "Markets, meetings, volunteer days, and campaign updates from CCD."
+    },
+    {
+      "original": "member",
+      "text": "member"
+    },
+    {
+      "original": "Membership",
+      "text": "Membership"
+    },
+    {
+      "original": "MEMBERSHIP",
+      "text": "MEMBERSHIP"
+    },
+    {
+      "original": "MEMORIAL GARDEN",
+      "text": "MEMORIAL GARDEN"
+    },
+    {
+      "original": "Menu",
+      "text": "Menu"
+    },
+    {
+      "original": "Message",
+      "text": "Message"
+    },
+    {
+      "original": "MESSAGE CCD",
+      "text": "MESSAGE CCD"
+    },
+    {
+      "original": "MISSION",
+      "text": "MISSION"
+    },
+    {
+      "original": "Most popular",
+      "text": "Most popular"
+    },
+    {
+      "original": "Name",
+      "text": "Name"
+    },
+    {
+      "original": "Name and email are required.",
+      "text": "Name and email are required."
+    },
+    {
+      "original": "Name and phone are required.",
+      "text": "Name and phone are required."
+    },
+    {
+      "original": "Non-voting",
+      "text": "Non-voting"
+    },
+    {
+      "original": "Open lanes for new talent.",
+      "text": "Open lanes for new talent."
+    },
+    {
+      "original": "Open Position",
+      "text": "Open Position"
+    },
+    {
+      "original": "Orders are placed on The 4th Brew's own shop, which handles payment and delivery.",
+      "text": "Orders are placed on The 4th Brew's own shop, which handles payment and delivery."
+    },
+    {
+      "original": "PARTNERS & FUNDERS",
+      "text": "PARTNERS & FUNDERS"
+    },
+    {
+      "original": "Pause slideshow",
+      "text": "Pause slideshow"
+    },
+    {
+      "original": "Phone",
+      "text": "Phone"
+    },
+    {
+      "original": "Play slideshow",
+      "text": "Play slideshow"
+    },
+    {
+      "original": "program",
+      "text": "program"
+    },
+    {
+      "original": "Property address",
+      "text": "Property address"
+    },
+    {
+      "original": "Proud member of Maryland Nonprofits",
+      "text": "Proud member of Maryland Nonprofits"
+    },
+    {
+      "original": "Questions, answered.",
+      "text": "Questions, answered."
+    },
+    {
+      "original": "Real footage from the work.",
+      "text": "Real footage from the work."
+    },
+    {
+      "original": "Remove",
+      "text": "Remove"
+    },
+    {
+      "original": "Request my free estimate",
+      "text": "Request my free estimate"
+    },
+    {
+      "original": "Resident members receive 15% off Clean & Green services.",
+      "text": "Resident members receive 15% off Clean & Green services."
+    },
+    {
+      "original": "Retail Revitalization",
+      "text": "Retail Revitalization"
+    },
+    {
+      "original": "Reveal {label} before and after",
+      "text": "Reveal {label} before and after"
+    },
+    {
+      "original": "See the work",
+      "text": "See the work"
+    },
+    {
+      "original": "Send message",
+      "text": "Send message"
+    },
+    {
+      "original": "Sending...",
+      "text": "Sending..."
+    },
+    {
+      "original": "Service",
+      "text": "Service"
+    },
+    {
+      "original": "Share your story",
+      "text": "Share your story"
+    },
+    {
+      "original": "Show all roles",
+      "text": "Show all roles"
+    },
+    {
+      "original": "Show less",
+      "text": "Show less"
+    },
+    {
+      "original": "Show slide {n}",
+      "text": "Show slide {n}"
+    },
+    {
+      "original": "Sign up to volunteer",
+      "text": "Sign up to volunteer"
+    },
+    {
+      "original": "size",
+      "text": "size"
+    },
+    {
+      "original": "Size",
+      "text": "Size"
+    },
+    {
+      "original": "Skills & interests",
+      "text": "Skills & interests"
+    },
+    {
+      "original": "Skip to content",
+      "text": "Skip to content"
+    },
+    {
+      "original": "Sold out",
+      "text": "Sold out"
+    },
+    {
+      "original": "Something went wrong — email {email} to join the list.",
+      "text": "Something went wrong — email {email} to join the list."
+    },
+    {
+      "original": "Something went wrong sending your request. Please email {email} directly.",
+      "text": "Something went wrong sending your request. Please email {email} directly."
+    },
+    {
+      "original": "Something went wrong. Please email {email} directly.",
+      "text": "Something went wrong. Please email {email} directly."
+    },
+    {
+      "original": "STAY CONNECTED",
+      "text": "STAY CONNECTED"
+    },
+    {
+      "original": "Subscribe",
+      "text": "Subscribe"
+    },
+    {
+      "original": "Subtotal",
+      "text": "Subtotal"
+    },
+    {
+      "original": "TEAM & PARTNERS",
+      "text": "TEAM & PARTNERS"
+    },
+    {
+      "original": "Tell us about the job.",
+      "text": "Tell us about the job."
+    },
+    {
+      "original": "Thanks. CCD will follow up about volunteering.",
+      "text": "Thanks. CCD will follow up about volunteering."
+    },
+    {
+      "original": "Thanks. CCD will follow up about your estimate.",
+      "text": "Thanks. CCD will follow up about your estimate."
+    },
+    {
+      "original": "Thanks. You are on the list.",
+      "text": "Thanks. You are on the list."
+    },
+    {
+      "original": "Thanks. Your message is ready for CCD follow-up.",
+      "text": "Thanks. Your message is ready for CCD follow-up."
+    },
+    {
+      "original": "the block.",
+      "text": "the block."
+    },
+    {
+      "original": "The people moving CCD forward.",
+      "text": "The people moving CCD forward."
+    },
+    {
+      "original": "Topic",
+      "text": "Topic"
+    },
+    {
+      "original": "Tranquil community spaces for rest and gathering.",
+      "text": "Tranquil community spaces for rest and gathering."
+    },
+    {
+      "original": "Tranquil Spaces",
+      "text": "Tranquil Spaces"
+    },
+    {
+      "original": "Unavailable",
+      "text": "Unavailable"
+    },
+    {
+      "original": "UPCOMING",
+      "text": "UPCOMING"
+    },
+    {
+      "original": "Updates from CCD.",
+      "text": "Updates from CCD."
+    },
+    {
+      "original": "VOLUNTEER",
+      "text": "VOLUNTEER"
+    },
+    {
+      "original": "Weekdays",
+      "text": "Weekdays"
+    },
+    {
+      "original": "Weekends",
+      "text": "Weekends"
+    },
+    {
+      "original": "What does my monthly fee actually fund?",
+      "text": "What does my monthly fee actually fund?"
+    },
+    {
+      "original": "When:",
+      "text": "When:"
+    },
+    {
+      "original": "Where:",
+      "text": "Where:"
+    },
+    {
+      "original": "WHO TO CONTACT",
+      "text": "WHO TO CONTACT"
+    },
+    {
+      "original": "Yes. Memberships are month-to-month with no long-term commitment.",
+      "text": "Yes. Memberships are month-to-month with no long-term commitment."
+    },
+    {
+      "original": "Your cart",
+      "text": "Your cart"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Every fixed phrase the site writes itself -- headings like "Five ways in.",
+# button labels, small captions. Page text lives under Pages; this is the rest.
+collections:
+  - name: wording
+    label: Wording (headings & buttons)
+    icon: edit_note
+    description: >-
+      Fixed headings, labels and button text that appear on pages. Search for the
+      phrase you see on the site, then change the right-hand box. Other
+      languages show your new English until translated.
+    files:
+      - name: wording
+        label: All fixed wording
+        file: ccd-website/content/wording.json
+        fields:
+          - name: items
+            label: Phrases
+            widget: list
+            summary: '{{fields.original}}  ->  {{fields.text}}'
+            hint: 'Search with the box above the list. Do not remove entries; just edit the Shown-as text.'
+            fields:
+              - { name: original, label: Phrase in the code (do not change), widget: string, readonly: true }
+              - { name: text, label: Shown on the site as, widget: string, hint: 'Keep any {curly} placeholders exactly as they are.' }

@@ -20,7 +20,7 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: role, label: Role, widget: string }
-              - { name: order, label: Position in the list, widget: number, required: false, value_type: int }
+              - { name: order, label: Position (not used - drag people up or down in the list instead), widget: number, required: false, value_type: int }
               - { name: tagline, label: One-line description, widget: string, required: false }
               - { name: bio, label: Biography, widget: text, required: false }
               - { name: quote, label: Quote, widget: text, required: false }
@@ -48,7 +48,7 @@ collections:
             fields:
               - { name: name, label: Name, widget: string, required: false, hint: 'Leave empty for an unfilled placeholder spot.' }
               - { name: role, label: Role, widget: string }
-              - { name: order, label: Position in the list, widget: number, required: false, value_type: int }
+              - { name: order, label: Position (not used - drag people up or down in the list instead), widget: number, required: false, value_type: int }
               - name: tagline
                 label: One-line description
                 widget: string

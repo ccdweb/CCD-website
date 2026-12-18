@@ -91,11 +91,12 @@ collections:
             required: false
             hint: Appears under the headline in the handwritten accent style.
           - name: body
-            label: Opening paragraph
+            label: Opening paragraph (optional - not shown on the page)
             widget: text
+            required: false
             hint: >-
-              Note: no page layout currently displays this. Kept so existing
-              wording is not lost — ask a developer before relying on it.
+              Not displayed on the public page, so it is optional. Put visible
+              text in a block below instead.
           - name: image
             label: Top image
             widget: image
