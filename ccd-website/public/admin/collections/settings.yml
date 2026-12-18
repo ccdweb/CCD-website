@@ -5,7 +5,6 @@ collections:
 
   # ============================================================== SETTINGS ====
   - name: settings
-    publish_mode: simple
     label: Settings
     icon: settings
     description: Contact details, social links, menus, and the buttons that lead to payments.
@@ -34,7 +33,7 @@ collections:
               - { name: cleanGreenEmail, label: 'Clean & Green email', widget: string }
               - { name: facilitiesEmail, label: Facilities email, widget: string }
               - { name: phone, label: Phone number, widget: string, hint: 'As it should appear, e.g. (410) 205-2488' }
-              - { name: phoneHref, label: Phone dial link, widget: string, hint: 'Digits only with country code, e.g. tel:+14102052488' }
+              - { name: phoneHref, label: Phone dial link (optional), widget: string, required: false, hint: 'Leave empty. The tap-to-call link is worked out from the phone number above.' }
               - { name: addressLine1, label: Street address, widget: string }
               - { name: addressLine2, label: 'City, state and ZIP', widget: string }
               - { name: mapQuery, label: Address for maps, widget: string }

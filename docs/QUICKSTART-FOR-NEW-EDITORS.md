@@ -30,3 +30,7 @@ Site admin: ______________________  (fill in a CCD staff name, not a developer)
 - **Edit this page:** scroll to the bottom of any page on the website and click "Staff: edit this page". It opens that page in the editor.
 - **Events hide themselves:** when you add an event, pick its **Calendar date**. The date and weekday fill in on their own, and the event disappears the day after. To keep past events visible, or keep them a few extra days, go to Settings > Events.
 - **Who gets the form emails:** Settings > Forms and email. Put one or more addresses (comma separated) for each form, or leave empty for the main contact email. You can also turn on an automatic thank-you email there. Emails only send once a developer has added the email service key (see HANDOFF.md).
+
+## What "Save" does (every section, including Settings)
+
+**Save** only makes a **draft**. The live site does not change. A box may ask "Send for Review?" - click **Later** (or Send for Review if a colleague should check it). To put a draft on the live site, open the **Workflow** tab (the third icon at the top left), find your draft and publish it. The site updates about a minute later. To throw a draft away, use the undo arrow on its card.

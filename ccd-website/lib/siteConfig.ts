@@ -71,6 +71,14 @@ export const siteConfig = {
     ...data.contact,
     // Derived, never stored — otherwise the two address lines and the combined
     // string could drift apart when an editor updates only one of them.
+    // The dial link is worked out from the phone number, so editors only
+    // type the number once. A typed link still wins if one is set.
+    get phoneHref() {
+      const typed = data.contact.phoneHref?.trim();
+      if (typed) return typed;
+      const digits = data.contact.phone.replace(/\D/g, "");
+      return digits ? `tel:+${digits.length === 10 ? "1" : ""}${digits}` : "";
+    },
     get address() {
       return `${data.contact.addressLine1}, ${data.contact.addressLine2}`;
     },
