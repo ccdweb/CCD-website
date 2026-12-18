@@ -37,8 +37,24 @@
   "analytics": {
     "ga4": ""
   },
-  "forms": {"teamEmails": "", "recipients": {"contact": "", "estimate": "", "volunteer": "", "newsletter": ""}, "autoReply": {"enabled": false, "subject": "We got your message", "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon."}},
-  "events": {"hidePast": true, "keepDays": 0},
+  "forms": {
+    "teamEmails": "website@ccdgroup.org",
+    "recipients": {
+      "contact": "website@ccdgroup.org",
+      "estimate": "website@ccdgroup.org",
+      "volunteer": "website@ccdgroup.org",
+      "newsletter": "website@ccdgroup.org"
+    },
+    "autoReply": {
+      "enabled": false,
+      "subject": "We got your message",
+      "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon."
+    }
+  },
+  "events": {
+    "hidePast": true,
+    "keepDays": 0
+  },
   "donation": {
     "amounts": [
       25,
