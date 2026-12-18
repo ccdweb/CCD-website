@@ -46,6 +46,8 @@ Current facts (checked today): ccdgroup.org uses **Wix's nameservers**. Email is
 - Do not cancel Wix until the domain's registration and auto-renew are confirmed at its real registrar. Cancelling the Wix site is not cancelling the domain, but a lapsed domain is hard to recover.
 - Send a test email to info@ccdgroup.org from outside after any DNS change.
 
+Step-by-step instructions for either path, with undo steps and a go/no-go checklist: `docs/GO-LIVE-GUIDE.md`.
+
 ## 5. Email setup still needed
 - Resend: the account is website@ccdgroup.org, so form mail to that address works now. To send to anyone else (team, subscribers), verify ccdgroup.org in Resend (add the DNS records it shows, using a sending subdomain so the Microsoft 365 email records are not disturbed) and set `FORM_EMAIL_FROM`.
 - Mailchimp keys (see section 3).
