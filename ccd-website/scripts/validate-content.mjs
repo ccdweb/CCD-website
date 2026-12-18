@@ -55,6 +55,20 @@ for (const g of read("content/navigation.json").groups ?? []) {
   }
 }
 
+// Internal links anywhere in page content (href fields starting with "/").
+function scanLinks(value, where) {
+  if (Array.isArray(value)) value.forEach((v) => scanLinks(v, where));
+  else if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      if (k === "href" && typeof v === "string") {
+        const m = /^\/([^/#?]*)/.exec(v);
+        if (m && !known.has(m[1]) && !v.startsWith("//")) warnings.push(`${where} links to ${v}, but no page has that address.`);
+      } else scanLinks(v, where);
+    }
+  }
+}
+for (const f of files("content/pages")) scanLinks(read(`content/pages/${f}`), `Page ${f}`);
+
 for (const w of warnings) console.warn(`validate-content: warning: ${w}`);
 if (errors.length) {
   console.error("\nvalidate-content: this edit would break the website:\n");
