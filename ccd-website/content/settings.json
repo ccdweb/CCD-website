@@ -10,7 +10,7 @@
     "email": "info@ccdgroup.org",
     "cleanGreenEmail": "francis@ccdgroup.org",
     "facilitiesEmail": "theREC@ccdgroup.org",
-    "phone": "(410) 205-2488",
+    "phone": "(410) 205-2488 ext. 1",
     "phoneHref": "tel:+14102052488",
     "addressLine1": "4004 Frederick Ave",
     "addressLine2": "Baltimore, MD 21229",
@@ -24,21 +24,20 @@
   },
   "links": {
     "paypalDonate": "https://www.paypal.com/donate/?hosted_button_id=D4UMVJ4YRXDQE",
+    "brewShop": "https://the4thbrew.com",
+    "brewProducts": "https://the4thbrew.com/products",
     "brickCampaign": "https://www.fundraisingbrick.com/online-orders/ccd/",
     "facilitiesBooking": "https://forms.cloud.microsoft/r/Z7RnPBQuim",
     "cleanGreenEstimate": "https://forms.cloud.microsoft/r/Zc3eJk1sZj",
     "vendorRegistration": "https://forms.gle/mfhVo1yEZbZwre5r8",
-    "brewShop": "https://the4thbrew.com",
     "membershipSignup": "",
     "privacyPolicy": "",
-    "instagramFeedEmbed": "",
-    "brewProducts": "https://the4thbrew.com/products"
+    "instagramFeedEmbed": ""
   },
-  "analytics": {
-    "ga4": ""
+  "events": {
+    "hidePast": true,
+    "keepDays": 0
   },
-  "forms": {"recipients": {"contact": "", "estimate": "", "volunteer": "", "newsletter": ""}, "autoReply": {"enabled": false, "subject": "We got your message", "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon."}},
-  "events": {"hidePast": true, "keepDays": 0},
   "donation": {
     "amounts": [
       25,
@@ -46,5 +45,21 @@
       100,
       500
     ]
+  },
+  "analytics": {
+    "ga4": ""
+  },
+  "forms": {
+    "autoReply": {
+      "enabled": false,
+      "message": "Thank you for contacting Cooperative Community Development. We received your message and will reply soon.",
+      "subject": "We got your message"
+    },
+    "recipients": {
+      "contact": "",
+      "estimate": "",
+      "newsletter": "",
+      "volunteer": ""
+    }
   }
 }
